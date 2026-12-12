@@ -31,7 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: none; /* Отключает прокрутку и зум на мобильных */
+      touch-action: none;
     }
 
     .game-wrapper {
@@ -89,7 +89,7 @@
 
     .months-grid-hud {
       display: grid;
-      grid-template-columns: repeat(4, 1fr); /* Больше колонок для компактности */
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       font-size: 7px;
     }
@@ -246,7 +246,7 @@
       overflow-y: auto;
     }
 
-    .calendar-rings { display: none; /* Убрали для экономии места */ }
+    .calendar-rings { display: none; }
 
     .cal-header {
       display: flex;
@@ -275,7 +275,7 @@
     }
 
     .day-cell {
-      height: 40px; /* Уменьшено для горизонтального экрана */
+      height: 40px;
       border: 1px solid #dfd2b5;
       border-radius: 4px;
       background: #fffdf8;
@@ -340,7 +340,7 @@
       border-radius: 4px;
       padding: 12px;
       display: grid;
-      grid-template-columns: 1fr 1fr; /* В горизонтальном положении оставляем две колонки */
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
       max-height: 95vh;
       overflow-y: auto;
@@ -357,9 +357,10 @@
 
     .memory-media-box {
       width: 100%;
-      height: 200px; /* Фиксированная высота, чтобы не растягивало экран */
+      height: 200px;
       background: #1a1f2c;
       overflow: hidden;
+      cursor: zoom-in; /* Указатель для увеличения */
     }
 
     .memory-media-box img,
@@ -367,6 +368,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    /* Стили для полноэкранного просмотра фото/видео */
+    .memory-media-box img:fullscreen,
+    .memory-media-box video:fullscreen {
+      object-fit: contain;
+      background: #000;
+      width: 100vw;
+      height: 100vh;
+    }
+    .memory-media-box img::-webkit-full-screen,
+    .memory-media-box video::-webkit-full-screen {
+      object-fit: contain;
+      background: #000;
+      width: 100vw;
+      height: 100vh;
     }
 
     .memory-note {
@@ -470,7 +487,7 @@
       }
 
       #letterModal .memory-note {
-        font-size: 16px; /* Уменьшили шрифт записки, чтобы влезла */
+        font-size: 16px;
         line-height: 22px;
       }
 
@@ -579,7 +596,8 @@
   <div id="memoryModal" class="modal hidden">
     <div class="memory-postcard">
       <div class="polaroid-frame">
-        <div class="memory-media-box" id="memoryMediaBox"></div>
+        <!-- Добавлен onclick="openFullscreen(this)" -->
+        <div class="memory-media-box" id="memoryMediaBox" onclick="openFullscreen(this)"></div>
         <div class="polaroid-caption" id="polaroidCaption">10.01.2026</div>
       </div>
 
@@ -1609,10 +1627,21 @@
     }
   });
 
-  updateHud();
-  requestAnimationFrame(renderWorld);
-  requestAnimationFrame(updatePhysics);
+  // Функция для полноэкранного просмотра фото/видео
+  function openFullscreen(container) {
+    const media = container.querySelector('img, video');
+    if (!media) return;
 
+    if (media.requestFullscreen) {
+      media.requestFullscreen();
+    } else if (media.webkitRequestFullscreen) { /* Safari */
+      media.webkitRequestFullscreen();
+    } else if (media.msRequestFullscreen) { /* IE11 */
+      media.msRequestFullscreen();
+    }
+  }
+
+  // Функция для полноэкранного просмотра всей игры
   document.getElementById("fullscreenBtn").addEventListener("click", () => {
     const elem = document.documentElement;
     if (elem.requestFullscreen) {
@@ -1623,6 +1652,10 @@
       elem.msRequestFullscreen();
     }
   });
+
+  updateHud();
+  requestAnimationFrame(renderWorld);
+  requestAnimationFrame(updatePhysics);
 </script>
 </body>
 </html>
