@@ -128,7 +128,10 @@
       font-family: 'Press Start 2P', monospace;
       font-size: 9px;
       color: #3a2618;
+      cursor: pointer;
+      transition: transform 0.1s;
     }
+    .name-plate:active { transform: scale(0.95); }
 
     .heart-icon { color: #ff4d4f; font-size: 12px; }
     .season-badge {
@@ -245,8 +248,6 @@
       flex-direction: column;
       overflow-y: auto;
     }
-
-    .calendar-rings { display: none; }
 
     .cal-header {
       display: flex;
@@ -442,70 +443,25 @@
        СПЕЦИАЛЬНЫЕ НАСТРОЙКИ ДЛЯ СМАРТФОНОВ В ГОРИЗОНТАЛЬНОМ ПОЛОЖЕНИИ
        ======================================================= */
     @media (orientation: landscape) and (max-height: 500px) {
-      .calendar-card {
-        max-width: 90vw;
-        padding: 10px;
-      }
-
-      .days-grid {
-        gap: 2px;
-      }
-
-      .day-cell {
-        height: 30px;
-      }
-
-      .memory-postcard {
-        grid-template-columns: 1fr 1fr;
-        padding: 10px;
-        gap: 10px;
-      }
-
-      .memory-media-box {
-        height: 180px;
-      }
-
-      .memory-note {
-        font-size: 18px;
-        line-height: 20px;
-      }
-
-      #letterModal .memory-note {
-        font-size: 16px;
-        line-height: 22px;
-      }
-
-      #letterModal .postcard-right {
-        max-height: 45vh;
-      }
-
-      .top-hud {
-        top: 4px;
-        left: 4px;
-        right: 4px;
-      }
-
-      .hud-box {
-        padding: 4px 6px;
-        font-size: 7px;
-      }
-
-      .name-plate {
-        padding: 4px 8px;
-        font-size: 8px;
-      }
-
-      .btn-pixel {
-        padding: 8px 12px;
-        font-size: 9px;
-      }
+      .calendar-card { max-width: 90vw; padding: 10px; }
+      .days-grid { gap: 2px; }
+      .day-cell { height: 30px; }
+      .memory-postcard { grid-template-columns: 1fr 1fr; padding: 10px; gap: 10px; }
+      .memory-media-box { height: 180px; }
+      .memory-note { font-size: 18px; line-height: 20px; }
+      #letterModal .memory-note { font-size: 16px; line-height: 22px; }
+      #letterModal .postcard-right { max-height: 45vh; }
+      .top-hud { top: 4px; left: 4px; right: 4px; }
+      .hud-box { padding: 4px 6px; font-size: 7px; }
+      .name-plate { padding: 4px 8px; font-size: 8px; }
+      .btn-pixel { padding: 8px 12px; font-size: 9px; }
     }
   </style>
 </head>
 <body>
 <div class="game-wrapper">
-  <!-- Музыка -->
   <audio id="bgMusic" src="music.mp3" loop></audio>
+
   <div class="top-hud">
     <div class="hud-box">
       <div class="hud-counter-row">МЕСЯЦЫ <span id="hudCount">0</span>/12</div>
@@ -605,7 +561,7 @@
 
   <div id="finaleOverlay" class="finale-overlay hidden">
     <div class="finale-header" style="z-index: 2;">
-      <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ❤️</div>
+      <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ ❤️</div>
       <div class="finale-sub">Каждый день с тобой это любимое воспоминание. Я люблю тебя!</div>
     </div>
 
@@ -621,7 +577,6 @@
   <div id="letterModal" class="modal hidden" style="z-index: 50;">
     <div class="calendar-card" style="max-width: 600px;">
       <h2 class="cal-title" style="text-align: center; margin: 0 0 10px 0;">ДЛЯ ТЕБЯ❤️</h2>
-
       <div class="postcard-right" style="padding: 0 10px;">
         <p class="memory-note">
           Аришунечка, любимая моя...
@@ -637,14 +592,13 @@
           С наступающим новым годом Аришунь!
         </p>
       </div>
-
       <div style="display: flex; justify-content: center; margin-top: 10px;">
         <button id="closeLetterBtn" class="btn-pixel">ЗАКРЫТЬ</button>
       </div>
     </div>
   </div>
 
-  <!-- НОВЫЙ БЛОК: СВОЙ ПОЛНОЭКРАННЫЙ ПРОСМОТР -->
+  <!-- СВОЙ ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО -->
   <div id="customImageViewer" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; cursor: zoom-out;" onclick="closeImageViewer(event)">
     <img id="customImage" style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;" />
     <video id="customVideo" controls style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;"></video>
@@ -922,7 +876,7 @@
         27: [
           { src: "photos/IMG_20261211_213030_0867.jpg", type: "image", note: "" },
           { src: "photos/IMG_20261211_213033_0388.jpg", type: "image", note: "" },
-          { src: "photos/IMG_20261211_213035_0708.jpg", type: "image", note: "тут смешная панарама но она не влезла" }
+          { src: "photos/IMG_20261211_213035_0708.jpg", type: "image", note: "тут смешная панорама но она не влезла" }
         ]
       }
     },
@@ -943,7 +897,7 @@
       }
     },
     {
-      monthIndex: 10, subtitle: "Наши ноябрские посиделки в подъезде", speech: "Ноябрь - время обниматься крепче",
+      monthIndex: 10, subtitle: "Наши ноябрьские посиделки в подъезде", speech: "Ноябрь - время обниматься крепче",
       days: {
         11: [
           { src: "photos/IMG_20261211_213221_0131.jpg", type: "image", note: "" },
@@ -1687,5 +1641,6 @@
   requestAnimationFrame(renderWorld);
   requestAnimationFrame(updatePhysics);
 </script>
+<script src="enhance (2).js"></script>
 </body>
 </html>
