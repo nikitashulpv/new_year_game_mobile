@@ -1686,6 +1686,17 @@
     }
   });
 
+  // Закрытие фото по клику на него
+  document.addEventListener('click', (e) => {
+    // Если мы в полноэкранном режиме и кликнули по картинке или видео
+    if (document.fullscreenElement && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) {
+      // Выходим из полноэкранного режима
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+  });
+
   updateHud();
   requestAnimationFrame(renderWorld);
   requestAnimationFrame(updatePhysics);
