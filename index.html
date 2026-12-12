@@ -378,8 +378,8 @@
       width: 100vw;
       height: 100vh;
     }
-    .memory-media-box img::-webkit-full-screen,
-    .memory-media-box video::-webkit-full-screen {
+    .memory-media-box img:-webkit-full-screen,
+    .memory-media-box video:-webkit-full-screen {
       object-fit: contain;
       background: #000;
       width: 100vw;
@@ -1628,15 +1628,48 @@
   });
 
   // Функция для полноэкранного просмотра фото/видео
+  // Функция для полноэкранного просмотра фото/видео
   function openFullscreen(container) {
     const media = container.querySelector('img, video');
     if (!media) return;
 
+    // Запоминаем, была ли игра в полноэкранном режиме
+    const wasGameFullscreen = !!(
+            document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            document.mozFullScreenElement ||
+            document.msFullscreenElement
+    );
+
+    // Функция, которая сработает, когда пользователь закроет фото
+    function onFullscreenChange() {
+      // Если мы вышли из полноэкранного режима фото
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        // Если игра до этого была на весь экран — возвращаем её обратно
+        if (wasGameFullscreen) {
+          const elem = document.documentElement;
+          if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(() => {});
+          } else if (elem.webkitRequestFullscreen) {
+            elem.webkitRequestFullscreen();
+          }
+        }
+        // Убираем слушатель события, чтобы он не срабатывал лишний раз
+        document.removeEventListener('fullscreenchange', onFullscreenChange);
+        document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
+      }
+    }
+
+    // Добавляем слушатели
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+    // Открываем фото на весь экран
     if (media.requestFullscreen) {
       media.requestFullscreen();
-    } else if (media.webkitRequestFullscreen) { /* Safari */
+    } else if (media.webkitRequestFullscreen) {
       media.webkitRequestFullscreen();
-    } else if (media.msRequestFullscreen) { /* IE11 */
+    } else if (media.msRequestFullscreen) {
       media.msRequestFullscreen();
     }
   }
