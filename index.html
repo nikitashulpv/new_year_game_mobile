@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Ариша ❤️ Никита - Наш 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,31 +17,33 @@
       --text-dark: #221c16;
     }
 
-    * { box-sizing: border-box; user-select: none; }
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at center, #1b2030 0%, #0b0d14 100%);
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
       color: #fff;
       font-family: 'Rubik', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      overflow: hidden;
+      touch-action: none; /* Отключает прокрутку и зум на мобильных */
     }
 
     .game-wrapper {
       position: relative;
-      width: 100%;
-      max-width: 1080px;
-      aspect-ratio: 16 / 9;
-      border: 5px solid #0b0e17;
-      border-radius: 12px;
+      width: 100vw;
+      height: 100vh;
+      max-width: 1200px;
+      max-height: 100vh;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 2px #2c3347;
       background: #aebcd1;
+      display: flex;
+      flex-direction: column;
     }
 
     canvas#worldCanvas {
@@ -51,14 +53,15 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       cursor: pointer;
+      object-fit: cover;
     }
 
     /* ================= HUD ================= */
     .top-hud {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 6px;
+      left: 6px;
+      right: 6px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -72,13 +75,13 @@
       color: #3a2e22;
       border: 3px solid #2b2118;
       border-radius: 4px;
-      padding: 10px 12px;
+      padding: 6px 8px;
       font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
+      font-size: 8px;
       box-shadow: inset -3px -3px 0 rgba(0,0,0,0.12), 0 4px 0 rgba(0,0,0,0.45);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .hud-counter-row { display: flex; align-items: center; gap: 6px; }
@@ -86,450 +89,246 @@
 
     .months-grid-hud {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px 8px;
-      font-size: 8px;
+      grid-template-columns: repeat(4, 1fr); /* Больше колонок для компактности */
+      gap: 4px;
+      font-size: 7px;
     }
 
     .months-grid-hud button {
       background: none;
       border: none;
-      padding: 2px 3px;
+      padding: 4px;
       font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
+      font-size: 7px;
       color: #9e917d;
       cursor: pointer;
-      text-align: left;
-      transition: transform 0.12s ease, color 0.15s ease;
+      text-align: center;
     }
 
-    .months-grid-hud button:hover { transform: translateX(2px); color: #3a2e22; }
     .months-grid-hud button.visited { color: #d32f2f; }
-    .months-grid-hud button.active { color: #1976d2; text-decoration: underline; }
+    .months-grid-hud button.active { color: #1976d2; text-decoration: underline; background: rgba(0,0,0,0.05); border-radius: 4px; }
 
     .right-hud {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 6px;
     }
 
     .name-plate {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: #fffdf5;
-      border: 4px solid #3a2618;
-      border-radius: 6px;
-      padding: 10px 18px;
-      box-shadow: 0 5px 0 #23160d, inset 0 0 0 2px #e6d7be;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
-      color: #3a2618;
-      position: relative;
-    }
-
-    .name-plate::before, .name-plate::after {
-      content: '';
-      position: absolute;
-      width: 4px; height: 4px;
-      background: #8a7d6b;
-      top: 5px;
-    }
-    .name-plate::before { left: 5px; }
-    .name-plate::after { right: 5px; }
-
-    .heart-icon {
-      color: #ff4d4f;
-      font-size: 15px;
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22); }
-    }
-
-    .season-badge {
-      pointer-events: auto;
+      gap: 6px;
       background: #fffdf5;
       border: 3px solid #3a2618;
       border-radius: 4px;
-      padding: 6px 12px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 0 #23160d;
       font-family: 'Press Start 2P', monospace;
       font-size: 9px;
       color: #3a2618;
+    }
+
+    .heart-icon { color: #ff4d4f; font-size: 12px; }
+    .season-badge {
+      background: #fffdf5;
+      border: 3px solid #3a2618;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: #3a2618;
       box-shadow: 0 3px 0 #23160d;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s ease;
     }
 
     /* ================= КНОПКИ ================= */
     .btn-pixel {
       pointer-events: auto;
       font-family: 'Press Start 2P', monospace;
-      font-size: 12px;
-      padding: 13px 22px;
+      font-size: 10px;
+      padding: 10px 16px;
       background: #f5c542;
       color: var(--text-dark);
-      border: 4px solid var(--panel-border);
+      border: 3px solid var(--panel-border);
       border-radius: 4px;
       cursor: pointer;
-      box-shadow: inset -4px -4px 0 rgba(0,0,0,0.18), 0 4px 0 var(--panel-border);
-      transition: transform 0.08s ease, background 0.15s ease, filter 0.15s ease;
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,0.18), 0 3px 0 var(--panel-border);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .btn-pixel:hover:not(:disabled) { background: #ffd454; filter: brightness(1.03); }
     .btn-pixel:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: inset -4px -4px 0 rgba(0,0,0,0.18), 0 0 0 var(--panel-border);
+      transform: translateY(3px);
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,0.18), 0 0 0 var(--panel-border);
     }
     .btn-pixel:disabled { opacity: 0.78; cursor: not-allowed; background: #cfc7b6; color: #6e6659; }
-
-    .btn-secondary {
-      background: #fff9eb;
-      font-size: 10px;
-      padding: 11px 14px;
-    }
+    .btn-secondary { background: #fff9eb; font-size: 9px; padding: 8px 12px; }
 
     .bottom-bar {
       position: absolute;
-      bottom: 18px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 12;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-      animation: barRise 0.35s ease;
-    }
-
-    @keyframes barRise {
-      from { opacity: 0; transform: translate(-50%, 10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+      background: rgba(14, 17, 26, 0.5);
+      padding: 6px;
+      border-radius: 8px;
+      backdrop-filter: blur(2px);
     }
 
     /* ================= СТАРТОВЫЙ ЭКРАН ================= */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(12, 16, 28, 0.78);
-      backdrop-filter: blur(2px);
+      background: rgba(12, 16, 28, 0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 16px;
       z-index: 20;
-      opacity: 1;
       transition: opacity 0.38s ease;
     }
 
-    .overlay.fading { opacity: 0; pointer-events: none; }
     .overlay.hidden { display: none; }
-
-    .start-pin-svg {
-      width: 68px;
-      height: 68px;
-      margin-bottom: 14px;
-      animation: floatPin 2.2s ease-in-out infinite;
-      image-rendering: pixelated;
-    }
-
-    @keyframes floatPin {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
+    .start-pin-svg { width: 50px; height: 50px; margin-bottom: 8px; }
     .title-banner {
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(20px, 3.6vw, 40px);
-      line-height: 1.4;
+      font-size: clamp(16px, 4vw, 24px);
       color: #f2b700;
-      text-shadow: 3px 3px 0 #8b1e24, 6px 6px 0 #141824;
-      margin-bottom: 14px;
-      letter-spacing: 2px;
+      text-shadow: 2px 2px 0 #8b1e24, 4px 4px 0 #141824;
+      margin-bottom: 8px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .title-heart {
-      color: #ff4d4f;
-      text-shadow: 3px 3px 0 #5c1116;
-      font-size: 0.85em;
+      gap: 10px;
     }
 
     .subtitle {
       color: #f3f6fc;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
       font-family: 'Caveat', cursive;
-      font-size: clamp(26px, 3.2vw, 36px);
-      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      font-size: 24px;
     }
 
     /* ================= МОДАЛЬНЫЕ ОКНА ================= */
     .modal {
       position: absolute;
       inset: 0;
-      background: rgba(10, 13, 22, 0.82);
+      background: rgba(10, 13, 22, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 8px;
       z-index: 50;
-      animation: modalFadeIn 0.2s ease;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     .modal.hidden { display: none; }
 
     .calendar-card {
       width: 100%;
-      max-width: 720px;
+      max-width: 650px;
       background: var(--panel-bg);
       color: var(--text-dark);
-      border: 4px solid var(--panel-border);
+      border: 3px solid var(--panel-border);
       border-radius: 6px;
-      padding: 22px 22px 16px;
+      padding: 16px;
       position: relative;
-      box-shadow: 0 14px 0 rgba(0, 0, 0, 0.5);
-      animation: cardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes cardPop {
-      from { transform: scale(0.95) translateY(8px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
-    }
-
-    .calendar-rings {
-      position: absolute;
-      top: -12px;
-      left: 28px;
-      right: 28px;
+      max-height: 95vh;
       display: flex;
-      justify-content: space-between;
-      pointer-events: none;
+      flex-direction: column;
+      overflow-y: auto;
     }
 
-    .cal-ring {
-      width: 12px;
-      height: 20px;
-      background: #4a4a4a;
-      border: 2px solid #1a1512;
-      border-radius: 6px;
-      box-shadow: inset 2px 0 0 #9e9e9e;
-    }
+    .calendar-rings { display: none; /* Убрали для экономии места */ }
 
     .cal-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 3px solid var(--panel-border);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+      border-bottom: 2px solid var(--panel-border);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
     }
 
-    .cal-title {
-      font-family: 'Press Start 2P', monospace;
-      font-size: clamp(14px, 2vw, 18px);
-      color: #221c16;
-    }
-
-    .cal-subtitle {
-      font-family: 'Caveat', cursive;
-      font-size: 23px;
-      color: #5c4d3c;
-      margin-top: 2px;
-    }
-
-    .cal-season-tag {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      color: #6b5b4b;
-      padding-top: 4px;
-    }
-
-    .month-audio-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #f0e6ce;
-      border: 2px solid #2b2118;
-      border-radius: 4px;
-      padding: 6px 10px;
-      margin-bottom: 12px;
-      font-size: 11px;
-    }
-
-    .audio-play-btn {
-      width: 26px;
-      height: 26px;
-      background: #2b2118;
-      color: #ffd43b;
-      border: none;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .audio-track-info {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      color: #2b2118;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 170px;
-    }
-
-    .audio-waveform {
-      flex: 1;
-      height: 18px;
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-
-    .wave-bar {
-      flex: 1;
-      background: #b8aa90;
-      border-radius: 1px;
-      transition: background 0.15s, height 0.15s;
-    }
-
-    .wave-bar.played { background: #2b2118; }
+    .cal-title { font-family: 'Press Start 2P', monospace; font-size: 12px; }
+    .cal-subtitle { font-family: 'Caveat', cursive; font-size: 18px; margin-top: 2px; }
+    .cal-season-tag { font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6b5b4b; }
 
     .weekdays, .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .weekdays div {
       text-align: center;
       font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
+      font-size: 7px;
       color: #8a7965;
-      padding-bottom: 4px;
     }
 
-    .weekdays div:nth-child(6),
-    .weekdays div:nth-child(7) { color: #d32f2f; }
-
     .day-cell {
-      height: 48px;
-      border: 2px solid #dfd2b5;
-      border-radius: 5px;
+      height: 40px; /* Уменьшено для горизонтального экрана */
+      border: 1px solid #dfd2b5;
+      border-radius: 4px;
       background: #fffdf8;
-      padding: 4px 6px;
-      font-size: 11px;
+      padding: 2px;
+      font-size: 10px;
       font-weight: 600;
       color: #6b5b4b;
       position: relative;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      align-items: center;
+      justify-content: center;
     }
 
     .day-cell.empty { background: transparent; border-color: transparent; }
 
     .day-cell.has-memory {
       background: linear-gradient(180deg, #6e35e8 0%, #5621d6 100%);
-      border: 3px solid #e04f67;
-      border-radius: 6px;
+      border: 2px solid #e04f67;
       cursor: pointer;
-      box-shadow: 0 3px 0 #9e273c;
-      transition: transform 0.12s ease, filter 0.12s ease;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 2px 0 #9e273c;
     }
-
-    .day-cell.has-memory:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
     .day-num-pill {
       position: absolute;
-      top: 4px;
-      left: 4px;
+      top: 2px;
+      left: 2px;
       background: #231829;
       color: #ffffff;
-      font-family: 'Rubik', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 3px 5px;
-      border-radius: 3px;
-      z-index: 2;
+      font-size: 9px;
+      padding: 1px 3px;
+      border-radius: 2px;
     }
 
-    .day-status-dot {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ff4d6d;
-      border: 2px solid #ffffff;
-      z-index: 2;
-    }
-
-    .day-center-heart {
-      width: 22px;
-      height: 20px;
-      image-rendering: pixelated;
-      z-index: 1;
-    }
-
+    .day-center-heart { width: 16px; height: 14px; }
     .day-multi-badge {
       position: absolute;
-      bottom: 3px;
-      right: 4px;
+      bottom: 2px;
+      right: 2px;
       background: #1c1420;
       color: #ffd43b;
       font-family: 'Press Start 2P', monospace;
-      font-size: 7px;
-      padding: 2px 4px;
-      border-radius: 3px;
-      z-index: 2;
+      font-size: 6px;
+      padding: 1px 3px;
+      border-radius: 2px;
     }
 
     .cal-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 8px;
+      font-size: 11px;
     }
-
-    .viewed-counter {
-      font-size: 13px;
-      font-weight: 600;
-      color: #4a3d31;
-    }
-
-    .viewed-counter span { color: #d32f2f; font-weight: 700; }
 
     /* ================= КАРТОЧКА ВОСПОМИНАНИЯ ================= */
     .memory-postcard {
@@ -537,51 +336,30 @@
       max-width: 680px;
       background: #ffffff;
       color: var(--text-dark);
-      border: 4px solid var(--panel-border);
+      border: 3px solid var(--panel-border);
       border-radius: 4px;
-      padding: 20px;
-      position: relative;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      padding: 12px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      animation: cardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @media (max-width: 640px) {
-      .memory-postcard { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
-    }
-
-    .tape {
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 110px;
-      height: 24px;
-      background: rgba(247, 213, 96, 0.9);
-      border: 1px solid rgba(120, 95, 20, 0.35);
-      z-index: 5;
+      grid-template-columns: 1fr 1fr; /* В горизонтальном положении оставляем две колонки */
+      gap: 12px;
+      max-height: 95vh;
+      overflow-y: auto;
     }
 
     .polaroid-frame {
       background: #fdfbf7;
-      border: 2px solid #e2dac8;
-      padding: 10px 10px 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #e2dac8;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform: rotate(-1deg);
     }
 
     .memory-media-box {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      height: 200px; /* Фиксированная высота, чтобы не растягивало экран */
       background: #1a1f2c;
-      border: 2px solid #2b2118;
       overflow: hidden;
-      position: relative;
     }
 
     .memory-media-box img,
@@ -589,76 +367,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-    }
-
-    .polaroid-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 20px;
-      color: #555;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .postcard-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        #e8eef5 32px
-      );
-      padding-top: 4px;
     }
 
     .memory-note {
       font-family: 'Caveat', cursive;
-      font-size: 30px;
-      line-height: 32px;
-      color: #1f1a16;
-      margin: 0;
+      font-size: 22px;
+      line-height: 24px;
       white-space: pre-line;
-    }
-
-    .postcard-bottom {
-      background: #fff;
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .memory-date {
-      font-size: 13px;
-      font-weight: 600;
-      color: #6b635b;
-    }
-
-    .postcard-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .slide-switcher {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: #3a2e22;
-    }
-
-    .slide-btn {
-      background: #f0e6ce;
-      border: 2px solid #2b2118;
-      padding: 5px 8px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      cursor: pointer;
+      margin: 0;
     }
 
     /* ================= ФИНАЛ ================= */
@@ -671,52 +387,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px;
-      overflow: hidden;
-      animation: modalFadeIn 0.3s ease;
+      padding: 10px;
     }
 
     .finale-overlay.hidden { display: none; }
-
-    .finale-header {
-      text-align: center;
-      z-index: 2;
-    }
-
-    .finale-title {
-      font-family: 'Press Start 2P', monospace;
-      font-size: clamp(14px, 2.2vw, 22px);
-      color: #ffd43b;
-      text-shadow: 3px 3px 0 #8b1e24;
-      margin-bottom: 6px;
-    }
-
-    .finale-sub {
-      font-family: 'Caveat', cursive;
-      font-size: 26px;
-      color: #f3f6fc;
-    }
+    .finale-title { font-family: 'Press Start 2P', monospace; font-size: 14px; color: #ffd43b; text-align: center; }
+    .finale-sub { font-family: 'Caveat', cursive; font-size: 20px; color: #f3f6fc; margin-bottom: 10px; text-align: center; }
 
     .heart-collage-stage {
       position: relative;
       width: 100%;
       flex: 1;
-      max-width: 680px;
-      margin: 6px 0;
+      max-width: 600px;
     }
 
     .collage-card {
       position: absolute;
-      width: 66px;
-      height: 76px;
+      width: 50px;
+      height: 58px;
       background: #fff;
-      padding: 4px 4px 12px;
-      border: 2px solid #221c16;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.65);
+      padding: 2px 2px 8px;
+      border: 1px solid #221c16;
       transform: translate(-50%, -50%) scale(0);
       opacity: 0;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-      cursor: pointer;
+      transition: transform 0.5s ease, opacity 0.5s ease;
       --rot: 0deg;
     }
 
@@ -725,2018 +419,1198 @@
       transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
     }
 
-    .collage-card:hover {
-      z-index: 50 !important;
-      transform: translate(-50%, -50%) scale(1.45) rotate(0deg) !important;
-    }
-
     .collage-card img,
     .collage-card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+    }
+
+    /* ================= ЗАПИСКА ================= */
+    #letterModal .calendar-card {
+      padding: 20px;
+    }
+
+    #letterModal .postcard-right {
+      max-height: 50vh;
+      overflow-y: auto;
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #e8eef5 32px);
+    }
+
+    /* =======================================================
+       СПЕЦИАЛЬНЫЕ НАСТРОЙКИ ДЛЯ СМАРТФОНОВ В ГОРИЗОНТАЛЬНОМ ПОЛОЖЕНИИ
+       ======================================================= */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .calendar-card {
+        max-width: 90vw;
+        padding: 10px;
+      }
+
+      .days-grid {
+        gap: 2px;
+      }
+
+      .day-cell {
+        height: 30px;
+      }
+
+      .memory-postcard {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .memory-media-box {
+        height: 180px;
+      }
+
+      .memory-note {
+        font-size: 18px;
+        line-height: 20px;
+      }
+
+      #letterModal .memory-note {
+        font-size: 16px; /* Уменьшили шрифт записки, чтобы влезла */
+        line-height: 22px;
+      }
+
+      #letterModal .postcard-right {
+        max-height: 45vh;
+      }
+
+      .top-hud {
+        top: 4px;
+        left: 4px;
+        right: 4px;
+      }
+
+      .hud-box {
+        padding: 4px 6px;
+        font-size: 7px;
+      }
+
+      .name-plate {
+        padding: 4px 8px;
+        font-size: 8px;
+      }
+
+      .btn-pixel {
+        padding: 8px 12px;
+        font-size: 9px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="game-wrapper">
-    <div class="top-hud">
-      <div class="hud-box">
-        <div class="hud-counter-row">МЕСЯЦЫ <span id="hudCount">0</span>/12</div>
-        <div class="months-grid-hud" id="monthsHudGrid"></div>
-      </div>
-
-      <div class="right-hud">
-        <div class="name-plate">
-          <span>АРИША</span>
-          <span class="heart-icon">❤</span>
-          <span>НИКИТА</span>
-        </div>
-        <div class="season-badge">
-          <span id="seasonIcon">❄️</span>
-          <span id="seasonLabel">ЗИМА</span>
-        </div>
-      </div>
+<div class="game-wrapper">
+  <div class="top-hud">
+    <div class="hud-box">
+      <div class="hud-counter-row">МЕСЯЦЫ <span id="hudCount">0</span>/12</div>
+      <div class="months-grid-hud" id="monthsHudGrid"></div>
     </div>
 
-    <canvas id="worldCanvas" width="480" height="270"></canvas>
-
-    <div class="bottom-bar" id="bottomBar" style="display: none;">
-      <button id="openCalBtn" class="btn-pixel btn-secondary">📅 КАЛЕНДАРЬ</button>
-      <button id="nextMonthBtn" class="btn-pixel">▶ В ПУТЬ: ЯНВАРЬ</button>
-    </div>
-
-    <div id="startOverlay" class="overlay">
-      <svg class="start-pin-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 1h6v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H9v2H7v-2H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1z" fill="#1a1512"/>
-        <path d="M5 2h6v1h2v2h1v5h-1v2h-2v1H9v1H7v-1H5v-1H3v-2H2V5h1V3h2V2z" fill="#ffffff"/>
-        <path d="M5 4h2v1h2V4h2v1h1v3h-1v2H9v1H7v-1H5V8H4V5h1V4z" fill="#ff4d4f"/>
-        <rect x="5" y="5" width="1" height="1" fill="#ff9e9f"/>
-        <rect x="10" y="6" width="1" height="1" fill="#ffd43b"/>
-      </svg>
-
-      <div class="title-banner">
+    <div class="right-hud">
+      <div class="name-plate">
         <span>АРИША</span>
-        <span class="title-heart">❤</span>
+        <span class="heart-icon">❤</span>
         <span>НИКИТА</span>
       </div>
-      <div class="subtitle">Наш 2026 год</div>
-      <button id="startBtn" class="btn-pixel">▶ НАЧАТЬ</button>
-    </div>
-
-    <div id="calendarModal" class="modal hidden">
-      <div class="calendar-card">
-        <div class="calendar-rings">
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-        </div>
-
-        <div class="cal-header">
-          <div>
-            <div id="calMonthTitle" class="cal-title">ЯНВАРЬ 2026</div>
-            <div id="calMonthSubtitle" class="cal-subtitle">Нажми на день с фотографией</div>
-          </div>
-          <div id="calSeasonTag" class="cal-season-tag">ЗИМА</div>
-        </div>
-
-        <div id="monthAudioBar" class="month-audio-bar" style="display: none;">
-          <button id="audioPlayBtn" class="audio-play-btn">▶</button>
-          <div id="audioTrackTitle" class="audio-track-info">Наш трек</div>
-          <div id="audioWaveform" class="audio-waveform"></div>
-          <span id="audioTime" style="font-size: 10px; color: #555;">0:00</span>
-          <audio id="monthAudioEl"></audio>
-        </div>
-
-        <div class="weekdays" id="weekdaysRow"></div>
-        <div class="days-grid" id="daysGrid"></div>
-
-        <div class="cal-footer">
-          <div class="viewed-counter">просмотрено <span id="viewedCount">0</span> из <span id="totalMonthCount">0</span></div>
-          <button id="closeCalBtn" class="btn-pixel" style="padding: 10px 16px; font-size: 11px;">НА КАРТУ ▶</button>
-        </div>
+      <div class="season-badge">
+        <span id="seasonIcon">❄️</span>
+        <span id="seasonLabel">ЗИМА</span>
       </div>
     </div>
+  </div>
 
-    <div id="memoryModal" class="modal hidden">
-      <div class="memory-postcard">
-        <div class="tape"></div>
-        <div class="polaroid-frame">
-          <div class="memory-media-box" id="memoryMediaBox"></div>
-          <div class="polaroid-caption" id="polaroidCaption">10.01.2026</div>
+  <canvas id="worldCanvas" width="480" height="270"></canvas>
+
+  <div class="bottom-bar" id="bottomBar" style="display: none;">
+    <button id="openCalBtn" class="btn-pixel btn-secondary">📅 КАЛЕНДАРЬ</button>
+    <button id="nextMonthBtn" class="btn-pixel">▶ В ПУТЬ: ЯНВАРЬ</button>
+  </div>
+
+  <div id="startOverlay" class="overlay">
+    <svg class="start-pin-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 1h6v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H9v2H7v-2H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1z" fill="#1a1512"/>
+      <path d="M5 2h6v1h2v2h1v5h-1v2h-2v1H9v1H7v-1H5v-1H3v-2H2V5h1V3h2V2z" fill="#ffffff"/>
+      <path d="M5 4h2v1h2V4h2v1h1v3h-1v2H9v1H7v-1H5V8H4V5h1V4z" fill="#ff4d4f"/>
+      <rect x="5" y="5" width="1" height="1" fill="#ff9e9f"/>
+      <rect x="10" y="6" width="1" height="1" fill="#ffd43b"/>
+    </svg>
+
+    <div class="title-banner">
+      <span>АРИША</span>
+      <span class="title-heart">❤</span>
+      <span>НИКИТА</span>
+    </div>
+    <div class="subtitle">Наш 2026 год</div>
+    <button id="startBtn" class="btn-pixel">▶ НАЧАТЬ</button>
+  </div>
+
+  <div id="calendarModal" class="modal hidden">
+    <div class="calendar-card">
+      <div class="cal-header">
+        <div>
+          <div id="calMonthTitle" class="cal-title">ЯНВАРЬ 2026</div>
+          <div id="calMonthSubtitle" class="cal-subtitle">Нажми на день с фотографией</div>
         </div>
+        <div id="calSeasonTag" class="cal-season-tag">ЗИМА</div>
+      </div>
 
-        <div class="postcard-right">
-          <p id="memoryNote" class="memory-note"></p>
-          <div class="postcard-bottom">
-            <div id="memoryDate" class="memory-date"></div>
-            <div class="postcard-actions">
-              <div id="slideSwitcher" class="slide-switcher" style="display: none;">
-                <button id="prevSlideBtn" class="slide-btn">◀</button>
-                <span id="slideCounter">1/2</span>
-                <button id="nextSlideBtn" class="slide-btn">▶</button>
-              </div>
-              <button id="closeMemoryBtn" class="btn-pixel" style="font-size: 10px; padding: 9px 14px; margin-left: auto;">ЗАКРЫТЬ</button>
+      <div id="monthAudioBar" class="month-audio-bar" style="display: none;">
+        <button id="audioPlayBtn" class="audio-play-btn">▶</button>
+        <div id="audioTrackTitle" class="audio-track-info">Наш трек</div>
+        <div id="audioWaveform" class="audio-waveform"></div>
+        <span id="audioTime" style="font-size: 10px; color: #555;">0:00</span>
+        <audio id="monthAudioEl"></audio>
+      </div>
+
+      <div class="weekdays" id="weekdaysRow"></div>
+      <div class="days-grid" id="daysGrid"></div>
+
+      <div class="cal-footer">
+        <div class="viewed-counter">просмотрено <span id="viewedCount">0</span> из <span id="totalMonthCount">0</span></div>
+        <button id="closeCalBtn" class="btn-pixel" style="padding: 8px 12px; font-size: 9px;">НА КАРТУ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="memoryModal" class="modal hidden">
+    <div class="memory-postcard">
+      <div class="polaroid-frame">
+        <div class="memory-media-box" id="memoryMediaBox"></div>
+        <div class="polaroid-caption" id="polaroidCaption">10.01.2026</div>
+      </div>
+
+      <div class="postcard-right" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <p id="memoryNote" class="memory-note"></p>
+        <div class="postcard-bottom">
+          <div id="memoryDate" class="memory-date"></div>
+          <div class="postcard-actions">
+            <div id="slideSwitcher" class="slide-switcher" style="display: none;">
+              <button id="prevSlideBtn" class="slide-btn">◀</button>
+              <span id="slideCounter">1/2</span>
+              <button id="nextSlideBtn" class="slide-btn">▶</button>
             </div>
+            <button id="closeMemoryBtn" class="btn-pixel" style="font-size: 9px; padding: 8px 12px; margin-left: auto;">ЗАКРЫТЬ</button>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="finaleOverlay" class="finale-overlay hidden">
-      <div class="finale-header">
-        <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ ❤️</div>
-        <div class="finale-sub">Каждый день с тобой это любимое воспоминание. Я люблю тебя!</div>
-      </div>
-
-      <div id="heartCollageStage" class="heart-collage-stage"></div>
-
-      <div style="display: flex; gap: 12px; z-index: 2;">
-        <button id="replayHeartBtn" class="btn-pixel btn-secondary">↻ ПОВТОРИТЬ</button>
-        <button id="openLetterBtn" class="btn-pixel" style="background: #ff4d4f; color: white;">💌 ПОЗДРАВЛЕНИЕ</button>
-        <button id="backToMapBtn" class="btn-pixel" style="font-size: 11px; padding: 11px 16px;">НА КАРТУ</button>
-      </div>
-    </div>
-    <!-- НОВЫЙ БЛОК: ПОЗДРАВИТЕЛЬНАЯ ЗАПИСКА -->
-    <div id="letterModal" class="modal hidden" style="z-index: 50;">
-      <div class="calendar-card" style="max-width: 600px; padding: 30px;">
-        <div class="calendar-rings">
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-          <div class="cal-ring"></div><div class="cal-ring"></div><div class="cal-ring"></div>
-        </div>
-
-        <h2 class="cal-title" style="text-align: center; margin-bottom: 20px;">ДЛЯ ТЕБЯ❤️</h2>
-
-        <div class="postcard-right" style="background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #e8eef5 32px); padding: 0 10px;">
-          <p class="memory-note" style="font-size: 20px; line-height: 20px;">
-            Аришунечка, любимая моя...
-
-            Для меня это был не просто год, это был первый год, который я провел вместе с тобой.
-            У нас накопилось огромное количество воспоминаний и я решил сохранить их здесь.
-            Этот год был невероятным и он такой только благодаря тебе. Спасибо тебе за каждый момент, за каждую улыбку, за все все все.
-            Я безмерно счатлив, что я встретил такую замечательную девушку, как ты.
-            Я надеюсь новый год принесет нам не меньше счастливых воспоминаний и ярких моментов, а так же самое главное ясность, понимание и уверенность во всем.
-
-            Я очень сильно тебя люблю!
-
-            С наступающим новым годом Аришунь!
-          </p>
-        </div>
-
-        <div style="display: flex; justify-content: center; margin-top: 20px;">
-          <button id="closeLetterBtn" class="btn-pixel">ЗАКРЫТЬ</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    // =========================================================================
-    // 1. ДАННЫЕ (ОСТАВИЛ ВАШИ, НО МОЖЕТЕ РЕДАКТИРОВАТЬ)
-    // =========================================================================
-    const CONFIG = {
-      year: 2026,
-      girlName: "Ариша",
-      boyName: "Никита",
-      startSpeech: "Ну что пойдём вспоминать наш год?"
+  <div id="finaleOverlay" class="finale-overlay hidden">
+    <div class="finale-header" style="z-index: 2;">
+      <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ ❤️</div>
+      <div class="finale-sub">Каждый день с тобой это любимое воспоминание. Я люблю тебя!</div>
+    </div>
+
+    <div id="heartCollageStage" class="heart-collage-stage"></div>
+
+    <div style="display: flex; gap: 8px; z-index: 2; padding-bottom: 10px;">
+      <button id="replayHeartBtn" class="btn-pixel btn-secondary" style="font-size: 9px; padding: 8px 12px;">↻ ПОВТОРИТЬ</button>
+      <button id="openLetterBtn" class="btn-pixel" style="background: #ff4d4f; color: white; font-size: 9px; padding: 8px 12px;">💌 ПОЗДРАВЛЕНИЕ</button>
+      <button id="backToMapBtn" class="btn-pixel" style="font-size: 9px; padding: 8px 12px;">НА КАРТУ</button>
+    </div>
+  </div>
+
+  <div id="letterModal" class="modal hidden" style="z-index: 50;">
+    <div class="calendar-card" style="max-width: 600px;">
+      <h2 class="cal-title" style="text-align: center; margin: 0 0 10px 0;">ДЛЯ ТЕБЯ❤️</h2>
+
+      <div class="postcard-right" style="padding: 0 10px;">
+        <p class="memory-note">
+          Аришунечка, любимая моя...
+
+          Для меня это был не просто год, это был первый год, который я провел вместе с тобой.
+          У нас накопилось огромное количество воспоминаний и я решил сохранить их здесь.
+          Этот год был невероятным и он такой только благодаря тебе. Спасибо тебе за каждый момент, за каждую улыбку, за все все все.
+          Я безмерно счастлив, что я встретил такую замечательную девушку, как ты.
+          Я надеюсь новый год принесет нам не меньше счастливых воспоминаний и ярких моментов, а так же самое главное ясность, понимание и уверенность во всем.
+
+          Я очень сильно тебя люблю!
+
+          С наступающим новым годом Аришунь!
+        </p>
+      </div>
+
+      <div style="display: flex; justify-content: center; margin-top: 10px;">
+        <button id="closeLetterBtn" class="btn-pixel">ЗАКРЫТЬ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. ДАННЫЕ
+  // =========================================================================
+  const CONFIG = {
+    year: 2026,
+    girlName: "Ариша",
+    boyName: "Никита",
+    startSpeech: "Ну что пойдём вспоминать наш год?"
+  };
+
+  const MEMORIES_DATA = [
+    // --- ЯНВАРЬ ---
+    {
+      monthIndex: 0,
+      subtitle: "Самое начало",
+      speech: "Снежный январь и наши первые неловкие и тёплые прогулки",
+      days: {
+        1: [
+          { src: "photos/Screenshot_2026-12-11-20-35-56-06_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "ээ.. прив.. привет а у тебя есть тг?..??" },
+          { src: "photos/Screenshot_2026-12-11-20-36-29-83_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "Урааааррраар c новым годом!!\n\nэщкере" }
+        ],
+        4: [{ src: "photos/Screenshot_2026-12-11-20-38-47-67_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "мы?" }],
+        10: [
+          { src: "photos/IMG_20261211_210614_0101.jpg", type: "image", note: "Наша первая прогулка\n\nСходили в котокафээ погладили котеков\nКто-то опоздал ахпапзх" },
+          { src: "photos/IMG_20261211_205110_0728.jpg", type: "image", note: "Наша первая прогулка\n\nНарисовали тиму и марусю" },
+          { src: "photos/IMG_20261211_205119_0143.jpg", type: "image", note: "Наша первая прогулка\n\nВера марданова" }
+        ]
+      }
+    },
+    {
+      monthIndex: 1, subtitle: "14 февраля? помнишь? знаешь?", speech: "Месяц когда началась наша история",
+      days: {
+        3: [{ src: "photos/Screenshot_2026-12-11-20-50-34-36_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "" }],
+        6: [
+          { src: "photos/Screenshot_2026-12-11-20-51-59-63_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "Признался....." },
+          { src: "photos/IMG_20261211_210614_0101.jpg", type: "image", note: "Признался....." }
+        ],
+        10: [
+          { src: "photos/IMG_20261211_205309_0821.jpg", type: "image", note: "Наша первая фотосессия\n\nБыло неловко но мы справились" },
+          { src: "photos/IMG_20261211_205316_0282.jpg", type: "image", note: "Наша первая фотосессия\n\n" },
+          { src: "photos/IMG_20261211_205324_0566.jpg", type: "image", note: "Наша первая фотосессия\n\n" },
+          { src: "photos/IMG_20261211_210827_0539.jpg", type: "image", note: "Наша первая фотосессия\n\n" }
+        ],
+        14: [
+          { src: "photos/IMG_20261211_205342_0993.jpg", type: "image", note: "Тот самый день..." },
+          { src: "photos/Screenshot_2026-12-11-20-56-55-62_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "Тот самый день...\n\nСходили поглазеть на райана гослинга\nгрустный фильм оказался" },
+          { src: "photos/IMG_20261211_210614_0101.jpg", type: "image", note: "Тот самый день...\n\nНаш первый поцелуй, а после мы полтора часа стояли вместе под февральским снегопадом" },
+          { src: "photos/photo_2026-12-12_01-42-39.jpg", type: "image", note: "Тот самый день..." }
+        ],
+        15: [
+          { src: "photos/Screenshot_2026-12-11-20-54-08-46_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "Первое 'я люблю тебя'" },
+          { src: "photos/Screenshot_2026-12-11-20-55-33-44_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "Первое 'я люблю тебя'" }
+        ],
+        21: [
+          { src: "photos/IMG_20261211_205720_0647.jpg", type: "image", note: "Приготовили синабончики\n\nОни были очень вкусными я помню\nОчень мило провели время вместе" },
+          { src: "photos/VID_20261211_210229_915.mp4", type: "video", note: "было такое я помню" }
+        ],
+        23: [{ src: "photos/IMG_20261211_205832_0956.jpg", type: "image", note: "На задании" }]
+      }
+    },
+    {
+      monthIndex: 2, subtitle: "Весна уже близко", speech: "Ураааааааааа, весна! Всё вокруг начинает цвести",
+      days: {
+        1: [{ src: "photos/VID_20261211_205822_503.mp4", type: "video", note: "позор" }],
+        13: [
+          { src: "photos/VID_20261211_210019_732.mp4", type: "video", note: "поседелочки с любимой" },
+          { src: "photos/IMG_20261211_210027_0637.jpg", type: "image", note: "поседелочки с любимой (и ариной)" },
+          { src: "photos/IMG_20261211_205639_0020.jpg", type: "image", note: "" }
+        ],
+        16: [
+          { src: "photos/IMG_20261211_210106_0065.jpg", type: "image", note: "снова вместе" },
+          { src: "photos/IMG_20261211_210113_0263.jpg", type: "image", note: "снова вместе\n\nкрутышке" },
+          { src: "photos/IMG_20261211_210057_0201.jpg", type: "image", note: "снова вместе" },
+          { src: "photos/IMG_20261211_210254_0339.jpg", type: "image", note: "снова вместе" }
+        ],
+        17: [
+          { src: "photos/IMG_20261211_210136_0713.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_205953_0831.jpg", type: "image", note: "" }
+        ],
+        20: [{ src: "photos/IMG_20261211_210208_0975.jpg", type: "image", note: "самые красивые глаза во вселенной" }],
+        25: [
+          { src: "photos/IMG_20261211_210401_0752.jpg", type: "image", note: "Сходили в дом ветра\n\nзаставили одеть очки" },
+          { src: "photos/IMG_20261211_210428_0839.jpg", type: "image", note: "Сходили в дом ветра\n\nзаставили одеть очки" }
+        ],
+        28: [{ src: "photos/Screenshot_2026-12-11-21-03-30-54_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "<3" }]
+      }
+    },
+    {
+      monthIndex: 3, subtitle: "Самый теплый месяц, и я не про погоду", speech: "Самый теплый месяц, и я не про погоду",
+      days: {
+        7: [
+          { src: "photos/Screenshot_2026-12-11-21-07-32-09_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "С днем рождения аришунечка!!" },
+          { src: "photos/VID_20261211_210809_655.mp4", type: "video", note: "С днем рождения аришунечка!!" }
+        ],
+        13: [
+          { src: "photos/IMG_20261211_210858_0281.jpg", type: "image", note: "сняли квартиру" },
+          { src: "photos/IMG_20261211_210902_0532.jpg", type: "image", note: "сняли квартиру" },
+          { src: "photos/IMG_20261211_210851_0770.jpg", type: "image", note: "сняли квартиру" },
+          { src: "photos/IMG_20261211_210855_0588.jpg", type: "image", note: "бля" },
+          { src: "photos/VID_20261211_210840_348.mp4", type: "video", note: "сняли квартиру" }
+        ],
+        17: [{ src: "photos/Screenshot_2026-12-11-21-09-24-41_948cd9899890cbd5c2798760b2b95377.jpg", type: "image", note: "спасибо любимой <3" }],
+        23: [
+          { src: "photos/IMG_20261211_211044_0027.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211036_0410.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211041_0190.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211018_0165.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211023_0392.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211051_0594.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211029_0012.jpg", type: "image", note: "лежим вместе (дурачки)" },
+          { src: "photos/IMG_20261211_211008_0742.jpg", type: "image", note: "лежим вместе (дурачки)" }
+        ],
+        27: [
+          { src: "photos/IMG_20261211_211112_0677.jpg", type: "image", note: "снова дурачимся" },
+          { src: "photos/IMG_20261211_211138_0638.jpg", type: "image", note: "снова дурачимся" },
+          { src: "photos/IMG_20261211_211143_0799.jpg", type: "image", note: "снова дурачимся" },
+          { src: "photos/IMG_20261211_211128_0100.jpg", type: "image", note: "снова дурачимся" }
+        ],
+        28: [
+          { src: "photos/IMG_20261211_211158_0079.jpg", type: "image", note: "ZZZZzzzzZzZZ" },
+          { src: "photos/IMG_20261211_210553_0582.jpg", type: "image", note: "ZZZZzzzzZzZZ" }
+        ]
+      }
+    },
+    {
+      monthIndex: 4, subtitle: "Цветущий май", speech: "Май пахнет сиренью и любовью",
+      days: {
+        1: [{ src: "photos/video_2026-12-12_16-15-07.mp4", type: "video", note: "с первомаем!!" }],
+        6: [{ src: "photos/VID_20261211_211240_705.mp4", type: "video", note: " " }],
+        8: [{ src: "photos/IMG_20261211_211513_0789.jpg", type: "image", note: "чат гпт как никогда прав" }],
+        11: [
+          { src: "photos/IMG_20261211_211300_0175.jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/IMG_20261211_212825_0372.jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-17.jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-18.jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-19.jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-20 (2).jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-20 (3).jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-21 (2).jpg", type: "image", note: "съездили на базу медиацентра" },
+          { src: "photos/photo_2026-12-12_01-04-21.jpg", type: "image", note: "съездили на базу медиацентра" }
+        ],
+        16: [
+          { src: "photos/IMG_20261211_211324_0993.jpg", type: "image", note: "сходили вместе на съемку мод\n\nКак же тогда было жарко" },
+          { src: "photos/IMG_20261211_211335_0525.jpg", type: "image", note: "сходили вместе на съемку мод" },
+          { src: "photos/IMG_20261211_211354_0111.jpg", type: "image", note: "сходили вместе на съемку мод" },
+          { src: "photos/IMG_20261211_211402_0178.jpg", type: "image", note: "сходили вместе на съемку мод" }
+        ],
+        22: [{ src: "photos/IMG_20261211_211414_0142.jpg", type: "image", note: "сходили погулять и нашли настоящий водопад" }],
+        25: [{ src: "photos/video_2026-12-12_15-52-22.mp4", type: "video", note: "" }]
+      }
+    },
+    {
+      monthIndex: 5, subtitle: "Наше первое лето", speech: "Наступило лето!! Сессия и прогулки до утра",
+      days: {
+        2: [{ src: "photos/IMG_20261211_211527_0375.jpg", type: "image", note: "зашли посмотреть на крысок" }],
+        4: [
+          { src: "photos/IMG_20261211_211534_0708.jpg", type: "image", note: "аришуня напоила" },
+          { src: "photos/IMG_20261211_211541_0857.jpg", type: "image", note: "аришуня напоила\n\nА тут я не понмю что проиходило" },
+          { src: "photos/IMG_20261211_211545_0340.jpg", type: "image", note: "аришуня напоила\n\nА тут я не понмю что проиходило" },
+          { src: "photos/IMG_20261211_211548_0974.jpg", type: "image", note: "аришуня напоила\n\nА тут я не понмю что проиходило" }
+        ],
+        9: [{ src: "photos/IMG_20261211_211600_0747.jpg", type: "image", note: "" }],
+        12: [
+          { src: "photos/IMG_20261211_211703_0268.jpg", type: "image", note: "<3" },
+          { src: "photos/IMG_20261211_211708_0232.jpg", type: "image", note: "<3" },
+          { src: "photos/IMG_20261211_211700_0107.jpg", type: "image", note: "<3" },
+          { src: "photos/IMG_20261211_211636_0391.jpg", type: "image", note: "<3" },
+          { src: "photos/IMG_20261211_211628_0855.jpg", type: "image", note: "<3" },
+          { src: "photos/IMG_20261211_211714_0932.jpg", type: "image", note: "<3" }
+        ],
+        14: [
+          { src: "photos/IMG_20261211_211746_0615.jpg", type: "image", note: "Отметили день рождения!!" },
+          { src: "photos/IMG_20261211_211805_0881.jpg", type: "image", note: "Отметили день рождения!!\n\nСходили в Мейли и вкусненько поели" },
+          { src: "photos/IMG_20261211_211743_0736.jpg", type: "image", note: "Отметили день рождения!!\n\nСпасибо любимой аришечке <3" }
+        ],
+        15: [
+          { src: "photos/IMG_20261211_211731_0298.jpg", type: "image", note: "Пошли покупать шарики для алены\n\nДолго стояли у дверей и не могли разойтись" },
+          { src: "photos/IMG_20261211_211727_0756.jpg", type: "image", note: "Пошли покупать шарики для алены" },
+          { src: "photos/IMG_20261211_211758_0529.jpg", type: "image", note: "Пошли покупать шарики для алены" }
+        ],
+        16: [{ src: "photos/IMG_20261211_211816_0849.jpg", type: "image", note: "спиздил шарфик" }],
+        17: [{ src: "photos/IMG_20261211_211826_0340.jpg", type: "image", note: "когда аришунь?" }],
+        18: [
+          { src: "photos/IMG_20261211_211836_0713.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_211840_0317.jpg", type: "image", note: "" }
+        ],
+        20: [
+          { src: "photos/IMG_20261211_211907_0753.jpg", type: "image", note: "сходили в бар вместе с аней и дашей" },
+          { src: "photos/IMG_20261211_211856_0643.jpg", type: "image", note: "сходили в бар вместе с аней и дашей" },
+          { src: "photos/IMG_20261211_211849_0676.jpg", type: "image", note: "сходили в бар вместе с аней и дашей" },
+          { src: "photos/video_2026-12-12_16-38-52.mp4", type: "video", note: "сходили в бар вместе с аней и дашей\n\nсидели до 4 утра на крыльце и молчали\nбыло так хорошо и спокойно" }
+        ],
+        22: [
+          { src: "photos/IMG_20261211_211918_0925.jpg", type: "image", note: "без контекста очень странно выглядит" },
+          { src: "photos/IMG_20261211_211923_0358.jpg", type: "image", note: "без контекста очень странно выглядит" },
+          { src: "photos/IMG_20261211_211927_0712.jpg", type: "image", note: "без контекста очень странно выглядит" }
+        ],
+        24: [{ src: "photos/video_2026-12-12_16-03-32.mp4", type: "video", note: "" }],
+        27: [
+          { src: "photos/IMG_20261211_211950_0575.jpg", type: "image", note: "день молодежи" },
+          { src: "photos/IMG_20261211_212003_0972.jpg", type: "image", note: "день молодежи" },
+          { src: "photos/IMG_20261211_212008_0693.jpg", type: "image", note: "день молодежи" },
+          { src: "photos/photo_2026-12-12_01-04-20.jpg", type: "image", note: "день молодежи" }
+        ],
+        28: [
+          { src: "photos/IMG_20261211_212028_0659.jpg", type: "image", note: "сходили в додопиццу\n\nбыл очень пасмурный день" },
+          { src: "photos/IMG_20261211_212024_0970.jpg", type: "image", note: "сходили в додопиццу\n\nбыл очень пасмурный день" },
+          { src: "photos/IMG_20261211_212017_0760.jpg", type: "image", note: "сходили в додопиццу\n\nбыл очень пасмурный день\nа потом поехали в Макси подбирать новый лук" }
+        ],
+        29: [
+          { src: "photos/IMG_20261211_212042_0455.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_212048_0055.jpg", type: "image", note: "" }
+        ],
+        30: [
+          { src: "photos/IMG_20261211_212110_0956.jpg", type: "image", note: "съемки лалаленда" },
+          { src: "photos/IMG_20261211_212413_0221.jpg", type: "image", note: "съемки лалаленда" },
+          { src: "photos/photo_2026-12-11_13-47-05.jpg", type: "image", note: "съемки лалаленда" },
+          { src: "photos/photo_2026-12-12_01-42-49.jpg", type: "image", note: "съемки лалаленда" },
+          { src: "photos/video_2026-12-12_15-54-05.mp4", type: "video", note: "съемки лалаленда" }
+        ]
+      }
+    },
+    {
+      monthIndex: 6, subtitle: "Долгий месяц не рядом", speech: "Июльское теплое солнце и тоска по друг другу",
+      days: {
+        3: [{ src: "photos/IMG_20261211_212240_0288.jpg", type: "image", note: "когда нибудь я перегоню" }],
+        7: [
+          { src: "photos/IMG_20261211_212314_0494.jpg", type: "image", note: "играем вместе в стардью вали" },
+          { src: "photos/IMG_20261211_212348_0615.jpg", type: "image", note: "играем вместе в стардью вали" }
+        ],
+        15: [
+          { src: "photos/IMG_20261211_212449_0056.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_212519_0337.jpg", type: "image", note: "" }
+        ],
+        26: [
+          { src: "photos/IMG_20261211_212608_0276.jpg", type: "image", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" },
+          { src: "photos/IMG_20261211_212555_0234.jpg", type: "image", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" },
+          { src: "photos/IMG_20261211_212556_0018.jpg", type: "image", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" },
+          { src: "photos/IMG_20261211_212602_0863.jpg", type: "image", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" },
+          { src: "photos/IMG_20261211_212546_0479.jpg", type: "image", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" },
+          { src: "photos/VID_20261211_211614_636.mp4", type: "video", note: "Увиделись впервые за месяц\n\nСамый теплый июльский день" }
+        ]
+      }
+    },
+    {
+      monthIndex: 7, subtitle: "Звездопады, тёплые ночи и снова тоска", speech: "Август - месяц, когда мы поиграли в Мой червь (2 игрока obby)",
+      days: {
+        3: [{ src: "photos/IMG_20261211_212804_0476.jpg", type: "image", note: "" }],
+        7: [{ src: "photos/video_2026-12-12_16-37-14.mp4", type: "video", note: "" }],
+        15: [{ src: "photos/photo_2026-12-12_01-42-50 (2).jpg", type: "image", note: "" }],
+        25: [{ src: "photos/photo_2026-12-12_01-42-50.jpg", type: "image", note: "ты меня будешь любить если я стану червяком?" }]
+      }
+    },
+    {
+      monthIndex: 8, subtitle: "Золотая осень начинается", speech: "Шуршим листьями, пьём вкусный чай и сидим в подъезде",
+      days: {
+        6: [
+          { src: "photos/IMG_20261211_212855_0180.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_212902_0982.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_212905_0684.jpg", type: "image", note: "" }
+        ],
+        12: [
+          { src: "photos/IMG_20261211_212937_0142.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_212941_0555.jpg", type: "image", note: "" },
+          { src: "photos/VID_20261211_212931_075.mp4", type: "video", note: "все?" }
+        ],
+        15: [{ src: "photos/photo_2026-12-12_01-42-51 (2).jpg", type: "image", note: "" }],
+        27: [
+          { src: "photos/IMG_20261211_213030_0867.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_213033_0388.jpg", type: "image", note: "" },
+          { src: "photos/IMG_20261211_213035_0708.jpg", type: "image", note: "тут смешная панарама но она не влезла" }
+        ]
+      }
+    },
+    {
+      monthIndex: 9, subtitle: "Осень в самом разгаре", speech: "В октябре особенно тепло рядом с тобой",
+      days: {
+        8: [{ src: "photos/IMG_20261211_213101_0653.jpg", type: "image", note: "набил татушечку" }],
+        17: [
+          { src: "photos/IMG_20261211_213137_0694.jpg", type: "image", note: "съездили в лес" },
+          { src: "photos/IMG_20261211_213142_0423.jpg", type: "image", note: "съездили в лес" },
+          { src: "photos/IMG_20261211_213146_0276.jpg", type: "image", note: "съездили в лес" }
+        ],
+        19: [{ src: "photos/photo_2026-12-12_01-42-52 (2).jpg", type: "image", note: "" }],
+        25: [
+          { src: "photos/photo_2026-12-12_01-04-44.jpg", type: "image", note: "провели вечер вместе\n\nсмотрели сверхестественное" },
+          { src: "photos/photo_2026-12-12_01-04-44 (2).jpg", type: "image", note: "провели вечер вместе" }
+        ]
+      }
+    },
+    {
+      monthIndex: 10, subtitle: "Наши ноябрские посиделки в подъезде", speech: "Ноябрь - время обниматься крепче",
+      days: {
+        11: [
+          { src: "photos/IMG_20261211_213221_0131.jpg", type: "image", note: "" },
+          { src: "photos/photo_2026-12-12_01-42-51.jpg", type: "image", note: "" }
+        ],
+        16: [{ src: "photos/IMG_20261211_213253_0377.jpg", type: "image", note: "гта 6 вышла" }],
+        19: [{ src: "photos/photo_2026-12-12_01-42-52.jpg", type: "image", note: "наша" }]
+      }
+    },
+    {
+      monthIndex: 11, subtitle: "Волшебство перед Новым годом", speech: "Вот и прошли весь 2026 вместе!",
+      days: {
+        2: [{ src: "photos/IMG_20261211_213302_0239.jpg", type: "image", note: "" }],
+        12: [
+          { src: "photos/video_2026-12-12_16-32-37.mp4", type: "video", note: "Я люблю тебя, Аришунечка <3" },
+          { src: "photos/video_2026-12-12_16-37-53.mp4", type: "video", note: "Я люблю тебя, Аришунечка <3" }
+        ]
+      }
+    }
+  ];
+
+  const MONTHS_RU = ["ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ", "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ", "ДЕКАБРЬ"];
+  const MONTHS_GENITIVE = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const MONTHS_SHORT = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"];
+  const WEEKDAYS_FULL = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+
+  const SEASONS = {
+    winter: { id: "winter", label: "ЗИМА", icon: "❄️", bgColor: "#cdd9e6", roadColor: "#98a9ba", roadEdge: "#7c8fa3", pineLight: "#3b6e56", pineDark: "#244737", pineCap: "#f2f8fc", roundTreeColor: "#dce8f2", roundTreeCap: "#ffffff", particleColor: "#ffffff", particleType: "snow" },
+    spring: { id: "spring", label: "ВЕСНА", icon: "🌸", bgColor: "#c8e0a8", roadColor: "#c2b69b", roadEdge: "#9c8f75", pineLight: "#4c956c", pineDark: "#2c6e49", pineCap: "#74c69d", roundTreeColor: "#f4c2c2", roundTreeCap: "#ffe5ec", particleColor: "#ffc8dd", particleType: "petal" },
+    summer: { id: "summer", label: "ЛЕТО", icon: "☀️", bgColor: "#8ed17e", roadColor: "#d9c398", roadEdge: "#b39b6d", pineLight: "#388e3c", pineDark: "#1b5e20", pineCap: "#66bb6a", roundTreeColor: "#4caf50", roundTreeCap: "#81c784", particleColor: null, particleType: "none" },
+    autumn: { id: "autumn", label: "ОСЕНЬ", icon: "🍂", bgColor: "#e6c384", roadColor: "#b89365", roadEdge: "#8f6c42", pineLight: "#4f7752", pineDark: "#2f4d31", pineCap: "#739e76", roundTreeColor: "#e65100", roundTreeCap: "#ffb300", particleColor: "#e65100", particleType: "leaf" }
+  };
+
+  function getSeason(monthIdx) {
+    if (monthIdx === 11 || monthIdx <= 1) return SEASONS.winter;
+    if (monthIdx >= 2 && monthIdx <= 4) return SEASONS.spring;
+    if (monthIdx >= 5 && monthIdx <= 7) return SEASONS.summer;
+    return SEASONS.autumn;
+  }
+
+  // =========================================================================
+  // 2. ГЕНЕРАЦИЯ МИРА
+  // =========================================================================
+  const WORLD_WIDTH = 480 * 8;
+  const canvas = document.getElementById("worldCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+
+  function getRoadY(x) { return 172 + Math.sin(x / 210) * 26 + Math.sin(x / 85) * 6; }
+
+  const bgObjects = [];
+  const grassDecorations = [];
+  const houseSpots = [];
+
+  for (let x = 320; x < WORLD_WIDTH - 260; x += 620) {
+    const hx = x;
+    const hy = getRoadY(hx) - 56;
+    houseSpots.push({ x: hx, y: hy });
+    bgObjects.push({ type: 'house', x: hx, y: hy });
+  }
+
+  bgObjects.push({ type: 'yearSign', x: 145, y: getRoadY(145) - 34 });
+
+  function isNearHouse(x, y, radius = 64) { return houseSpots.some(h => Math.hypot(x - h.x, y - h.y) < radius); }
+
+  for (let x = 40; x < WORLD_WIDTH - 40; x += 34) {
+    const roadY = getRoadY(x);
+
+    if (Math.random() > 0.35) {
+      const tx = x + (Math.random() - 0.5) * 18;
+      const ty = roadY - 52 - Math.random() * 52;
+      if (!isNearHouse(tx, ty, 68)) bgObjects.push({ type: Math.random() > 0.38 ? 'pine' : 'roundTree', x: tx, y: ty, scale: 0.9 + Math.random() * 0.3 });
+    }
+
+    if (Math.random() > 0.38) {
+      const tx = x + (Math.random() - 0.5) * 18;
+      const ty = roadY + 54 + Math.random() * 44;
+      if (!isNearHouse(tx, ty, 68)) bgObjects.push({ type: Math.random() > 0.38 ? 'pine' : 'roundTree', x: tx, y: ty, scale: 0.9 + Math.random() * 0.3 });
+    }
+
+    if (x % 170 < 34) {
+      const lx = x; const ly = roadY - 22;
+      if (!isNearHouse(lx, ly, 46)) bgObjects.push({ type: 'lamp', x: lx, y: ly });
+    }
+
+    if (Math.random() > 0.25) {
+      const gx = x + Math.random() * 28; const gy = roadY + 26 + Math.random() * 54;
+      if (!isNearHouse(gx, gy, 44)) grassDecorations.push({ x: gx, y: gy, color: Math.random() > 0.5 ? "#ff5252" : "#ffd740" });
+    }
+    if (Math.random() > 0.25) {
+      const gx = x + Math.random() * 28; const gy = roadY - 28 - Math.random() * 54;
+      if (!isNearHouse(gx, gy, 44)) grassDecorations.push({ x: gx, y: gy, color: Math.random() > 0.5 ? "#ff80ab" : "#fff176" });
+    }
+  }
+
+  bgObjects.sort((a, b) => a.y - b.y);
+
+  const checkpoints = [];
+  const xStart = 280; const xEnd = WORLD_WIDTH - 220;
+  const stepX = (xEnd - xStart) / 11;
+
+  for (let i = 0; i < 12; i++) {
+    const cx = Math.round(xStart + stepX * i);
+    checkpoints.push({ x: cx, y: getRoadY(cx), monthIdx: i });
+  }
+
+  // =========================================================================
+  // 3. ПИКСЕЛЬНЫЕ СПРАЙТЫ
+  // =========================================================================
+  const PALETTE = { O: "#1a1512", H: "#422615", h: "#5c361e", S: "#f7c6a3", R: "#f28b82", E: "#1a1512", M: "#d97b66", W: "#ffffff", w: "#e6ecf2", P: "#2b3a55", D: "#f4c430", d: "#d4a017", B: "#6e3b1b" };
+
+  const NIKITA_IDLE = [ "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", "..OSSSSSSSSO..", "..OSSESSESSO..", "..ORSSSSSSRO..", "...OSSMMSSO...", "....OOOOOO....", "..OOWWWWWWOO..", ".OSOWWWWWwOSO.", ".OSOWWWWWwOSO.", ".O.OWWWWWwO.O.", "....OWWWWwO...", "....PPPPPPP...", "....PPO.OPP...", "....PPO.OPP...", "....PPO.OPP...", "....BBO.OBB...", "....OOO.OOO..." ];
+  const NIKITA_STEP_A = [ "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", "..OSSSSSSSSO..", "..OSSESSESSO..", "..ORSSSSSSRO..", "...OSSMMSSO...", "....OOOOOO....", "..OOWWWWWWOO..", ".OSOWWWWWwOSO.", ".OSOWWWWWwOSO.", ".O.OWWWWWwO.O.", "....OWWWWwO...", "...OPPPPPPPO..", "...OPPO.OPPO..", "...OPPO.OPPO..", "...OBBO.OPPO..", "...OOOO.OPPO..", "........OBBO.." ];
+  const NIKITA_STEP_B = [ "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", "..OSSSSSSSSO..", "..OSSESSESSO..", "..ORSSSSSSRO..", "...OSSMMSSO...", "....OOOOOO....", "..OOWWWWWWOO..", ".OSOWWWWWwOSO.", ".OSOWWWWWwOSO.", ".O.OWWWWWwO.O.", "....OWWWWwO...", "...OPPPPPPPO..", "...OPPO.OPPO..", "...OPPO.OPPO..", "...OPPO.OBBO..", "...OPPO.OOOO..", "...OBBO......." ];
+  const ARISHA_IDLE = [ "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", "..OHSSSSSSHO..", "..OHSESSESHO..", "..OHRSSSSRHO..", "...OHSMMShO...", "...OOOOOOOO...", "..OODDDDDDOO..", ".OSOHDDDDHOSO.", ".OSOHDdDDHOSO.", ".O.OODDDDOO.O.", "...OODDDDDOO..", "..OODDDDDDDOO.", ".OODDDDDDDDDOO", ".OOOOOOOOOOOOO", "....OBB.BBO...", "....OOO.OOO...", ".............." ];
+  const ARISHA_STEP = [ "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", "..OHSSSSSSHO..", "..OHSESSESHO..", "..OHRSSSSRHO..", "...OHSMMShO...", "...OOOOOOOO...", "..OODDDDDDOO..", ".OSOHDDDDHOSO.", ".OSOHDdDDHOSO.", ".O.OODDDDOO.O.", "...OODDDDDOO..", "..OODDDDDDDOO.", ".OODDDDDDDDDOO", ".OOOOOOOOOOOOO", "...OBB...BBO..", "...OOO...OOO..", ".............." ];
+
+  function drawSprite(matrix, x, y, flip) {
+    const h = matrix.length, w = matrix[0].length;
+    const startX = Math.round(x - w / 2), startY = Math.round(y - h);
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
+    ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y - 1), 6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < w; c++) {
+        const ch = matrix[r][flip ? w - 1 - c : c];
+        if (ch !== ".") {
+          ctx.fillStyle = PALETTE[ch] || "#ff00ff";
+          ctx.fillRect(startX + c, startY + r, 1, 1);
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 4. ОТРИСОВКА
+  // =========================================================================
+  function drawPineTree(x, y, scale, season) {
+    ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(0, 0, 0, 0.16)"; ctx.fillRect(-13, -1, 26, 4);
+    ctx.fillStyle = "#5c3a21"; ctx.fillRect(-2, -7, 4, 7);
+    ctx.fillStyle = "#3b2312"; ctx.fillRect(0, -7, 2, 7);
+
+    const drawVolumetricTier = (yTop, yBottom, halfW) => {
+      const h = yBottom - yTop;
+      for (let row = 0; row < h; row++) {
+        const progress = (row + 1) / h;
+        const span = Math.max(1, Math.round(halfW * progress));
+        const py = yTop + row;
+        ctx.fillStyle = season.pineLight; ctx.fillRect(-span, py, span, 1);
+        ctx.fillStyle = season.pineDark; ctx.fillRect(0, py, span, 1);
+      }
+      ctx.fillStyle = season.pineDark; ctx.fillRect(-halfW + 1, yBottom, Math.max(2, halfW * 2 - 2), 1);
     };
 
-    function makePlaceholder(dateLabel, c1, c2) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${c1}"/>
-              <stop offset="100%" stop-color="${c2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="500" height="500" fill="url(#g)"/>
-          <path d="M250 325 C250 325 145 255 145 185 C145 145 178 120 212 120 C232 120 245 132 250 145 C255 132 268 120 288 120 C322 120 355 145 355 185 C355 255 250 325 250 325 Z" fill="#ffffff" opacity="0.92"/>
-          <text x="250" y="375" font-size="26" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#ffffff">${dateLabel}</text>
-          <text x="250" y="405" font-size="16" font-family="sans-serif" text-anchor="middle" fill="rgba(255,255,255,0.8)">здесь будет ваше фото</text>
-        </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    drawVolumetricTier(-19, -7, 14); drawVolumetricTier(-28, -16, 11); drawVolumetricTier(-36, -25, 7);
+    ctx.fillStyle = season.pineCap; ctx.fillRect(-2, -38, 4, 3); ctx.fillRect(-1, -39, 2, 2);
+    ctx.restore();
+  }
+
+  function drawRoundTree(x, y, scale, season) {
+    ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.beginPath(); ctx.ellipse(0, 0, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#5c3a21"; ctx.fillRect(-2, -12, 4, 12);
+    ctx.fillStyle = season.roundTreeColor; ctx.fillRect(-10, -28, 20, 16); ctx.fillRect(-12, -25, 24, 10); ctx.fillRect(-7, -31, 14, 20);
+    ctx.fillStyle = season.roundTreeCap; ctx.fillRect(-9, -29, 18, 6); ctx.fillRect(-6, -31, 12, 3);
+    ctx.restore();
+  }
+
+  function drawLamp(x, y, timeSec) {
+    const ix = Math.round(x), iy = Math.round(y);
+    const glowPulse = 0.38 + Math.sin(timeSec * 3 + ix) * 0.05;
+    ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(ix - 3, iy - 1, 6, 2);
+    ctx.fillStyle = "#2b2b2b"; ctx.fillRect(ix - 1, iy - 26, 2, 26); ctx.fillRect(ix - 3, iy - 27, 6, 2);
+    ctx.fillStyle = "#ffd43b"; ctx.fillRect(ix - 2, iy - 25, 4, 4);
+    const grad = ctx.createRadialGradient(ix, iy - 23, 2, ix, iy - 23, 25);
+    grad.addColorStop(0, `rgba(255, 220, 80, ${glowPulse})`); grad.addColorStop(1, "rgba(255, 220, 80, 0)");
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(ix, iy - 23, 25, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawHouse(x, y) {
+    const ix = Math.round(x), iy = Math.round(y);
+    ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(ix - 22, iy + 13, 44, 5);
+    ctx.fillStyle = "#ebd7b7"; ctx.fillRect(ix - 20, iy - 11, 30, 25);
+    ctx.fillStyle = "#d4bc96"; ctx.fillRect(ix + 10, iy - 11, 10, 25);
+    ctx.fillStyle = "#c2a77e"; ctx.fillRect(ix - 20, iy + 11, 40, 3);
+    ctx.fillStyle = "#9c4738"; ctx.beginPath(); ctx.moveTo(ix - 24, iy - 11); ctx.lineTo(ix, iy - 26); ctx.lineTo(ix + 2, iy - 11); ctx.fill();
+    ctx.fillStyle = "#783124"; ctx.beginPath(); ctx.moveTo(ix, iy - 26); ctx.lineTo(ix + 24, iy - 11); ctx.lineTo(ix, iy - 11); ctx.fill();
+    ctx.fillStyle = "#6e2c20"; ctx.fillRect(ix + 10, iy - 25, 5, 9);
+    ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 14, iy - 7, 11, 11);
+    ctx.fillStyle = "#ffe082"; ctx.fillRect(ix - 13, iy - 6, 9, 9);
+    ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 9, iy - 6, 1, 9); ctx.fillRect(ix - 13, iy - 2, 9, 1);
+    ctx.fillStyle = "#5d4037"; ctx.fillRect(ix + 5, iy - 1, 8, 15);
+    ctx.fillStyle = "#ffd43b"; ctx.fillRect(ix + 11, iy + 6, 1, 2);
+  }
+
+  function drawYearSign(x, y) {
+    const ix = Math.round(x), iy = Math.round(y);
+    ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 14, iy + 6, 3, 12); ctx.fillRect(ix + 11, iy + 6, 3, 12);
+    ctx.fillStyle = "#5c3d28"; ctx.fillRect(ix - 20, iy - 8, 40, 15);
+    ctx.strokeStyle = "#2b1a10"; ctx.lineWidth = 1; ctx.strokeRect(ix - 20, iy - 8, 40, 15);
+    ctx.fillStyle = "#fff8e7"; ctx.font = "7px 'Press Start 2P'"; ctx.textAlign = "center"; ctx.fillText(String(CONFIG.year), ix, iy + 3);
+  }
+
+  function drawGrassDecor(x, y, color, season) {
+    const ix = Math.round(x), iy = Math.round(y);
+    if (season.id === "winter") {
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(ix, iy, 4, 2); ctx.fillRect(ix + 1, iy - 1, 2, 1);
+    } else if (season.id === "spring" || season.id === "summer") {
+      ctx.fillStyle = "#388e3c"; ctx.fillRect(ix + 1, iy, 1, 3);
+      ctx.fillStyle = color; ctx.fillRect(ix, iy - 2, 3, 2);
+    } else {
+      ctx.fillStyle = "#d84315"; ctx.fillRect(ix, iy, 2, 1); ctx.fillRect(ix + 2, iy + 1, 2, 1);
     }
+  }
 
-    const MEMORIES_DATA = [
-      // --- ЯНВАРЬ ---
-      {
-        monthIndex: 0,
-        subtitle: "Самое начало",
-        speech: "Снежный январь и наши первые неловкие и тёплые прогулки",
-        days: {
-          1: [
-            {
-              src: "photos/Screenshot_2026-12-11-20-35-56-06_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "ээ.. прив.. привет а у тебя есть тг?..??"
-            },
-            {
-              src: "photos/Screenshot_2026-12-11-20-36-29-83_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "Урааааррраар c новым годом!!\n\nэщкере"
-            }
-          ],
-          4: [
-            {
-              src: "photos/Screenshot_2026-12-11-20-38-47-67_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "мы?"
-            }
-          ],
-          10: [
-            {
-              src: "photos/IMG_20261211_210614_0101.jpg",
-              type: "image",
-              note: "Наша первая прогулка\n\nСходили в котокафээ погладили котеков\nКто-то опоздал ахпапзх"
-            },
-            {
-              src: "photos/IMG_20261211_205110_0728.jpg",
-              type: "image",
-              note: "Наша первая прогулка\n\nНарисовали тиму и марусю"
-            },
-            {
-              src: "photos/IMG_20261211_205119_0143.jpg",
-              type: "image",
-              note: "Наша первая прогулка\n\nВера марданова"
-            }
-          ]
-        }
-      },
+  function drawHeartStation(x, y, monthIdx, isVisited, isActive, timeSec) {
+    const ix = Math.round(x), iy = Math.round(y);
+    const bob = isActive ? Math.round(Math.sin(timeSec * 5) * 2) : 0;
 
-      {
-        monthIndex: 1,
-        subtitle: "14 февраля? помнишь? знаешь?",
-        speech: "Месяц когда началась наша история",
-        days: {
-          3: [
-            {
-              src: "photos/Screenshot_2026-12-11-20-50-34-36_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          6: [
-            {
-              src: "photos/Screenshot_2026-12-11-20-51-59-63_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "Признался....."
-            },
-            {
-              src: "photos/IMG_20261211_210614_0101.jpg",
-              type: "image",
-              note: "Признался....."
-            }
-          ],
-          10: [
-            {
-              src: "photos/IMG_20261211_205309_0821.jpg",
-              type: "image",
-              note: "Наша первая фотосессия\n\nБыло неловко но мы справились"
-            },
-            {
-              src: "photos/IMG_20261211_205316_0282.jpg",
-              type: "image",
-              note: "Наша первая фотосессия\n\n"
-            },
-            {
-              src: "photos/IMG_20261211_205324_0566.jpg",
-              type: "image",
-              note: "Наша первая фотосессия\n\n"
-            },
-            {
-              src: "photos/IMG_20261211_210827_0539.jpg",
-              type: "image",
-              note: "Наша первая фотосессия\n\n"
-            }
-          ],
-          14: [
-            {
-              src: "photos/IMG_20261211_205342_0993.jpg",
-              type: "image",
-              note: "Тот самый день..."
-            },
-            {
-              src: "photos/Screenshot_2026-12-11-20-56-55-62_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "Тот самый день...\n\nСходили поглазеть на райана гослинга\nгрустный фильм оказался"
-            },
-            {
-              src: "photos/IMG_20261211_210614_0101.jpg",
-              type: "image",
-              note: "Тот самый день...\n\nНаш первый поцелуй, а после мы полтора часа стояли вместе под февральским снегопадом"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-42-39.jpg",
-              type: "image",
-              note: "Тот самый день..."
-            }
-          ],
-          15: [
-            {
-              src: "photos/Screenshot_2026-12-11-20-54-08-46_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "Первое 'я люблю тебя'"
-            },
-            {
-              src: "photos/Screenshot_2026-12-11-20-55-33-44_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image",
-              note: "Первое 'я люблю тебя'"
-            }
-          ],
-          21: [
-            {
-              src: "photos/IMG_20261211_205720_0647.jpg",
-              type: "image",
-              note: "Приготовили синабончики\n\nОни были очень вкусными я помню\nОчень мило провели время вместе"
-            },
-            {
-              src: "photos/VID_20261211_210229_915.mp4",
-              type: "video",
-              note: "было такое я помню"
-            }
-          ],
-          23: [
-            {
-              src: "photos/IMG_20261211_205832_0956.jpg",
-              type: "image",
-              note: "На задании"
-            }
-          ]
-        }
-      },
-
-      // --- МАРТ ---
-      {
-        monthIndex: 2,
-        subtitle: "Весна уже близко",
-        speech: "Ураааааааааа, весна! Всё вокруг начинает цвести",
-        days: {
-          1: [
-            {
-              src: "photos/VID_20261211_205822_503.mp4",
-              type: "video",
-              note: "позор"
-            }
-          ],
-          13: [
-            {
-              src: "photos/VID_20261211_210019_732.mp4",
-              type: "video",
-              note: "поседелочки с любимой"
-            },
-            {
-              src: "photos/IMG_20261211_210027_0637.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "поседелочки с любимой (и ариной)"
-            },
-            {
-              src: "photos/IMG_20261211_205639_0020.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: ""
-            }
-          ],
-          16: [
-            {
-              src: "photos/IMG_20261211_210106_0065.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "снова вместе"
-            },
-            {
-              src: "photos/IMG_20261211_210113_0263.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с video, но если это видео, лучше сделать .mp4 в пути!
-              note: "снова вместе\n\nкрутышке"
-            },
-            {
-              src: "photos/IMG_20261211_210057_0201.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "снова вместе"
-            },
-            {
-              src: "photos/IMG_20261211_210254_0339.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "снова вместе"
-            }
-          ],
-          17: [
-            {
-              src: "photos/IMG_20261211_210136_0713.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_205953_0831.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с video, но если это видео, лучше сделать .mp4 в пути!
-              note: ""
-            }
-          ],
-          20: [
-            {
-              src: "photos/IMG_20261211_210208_0975.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "самые красивые глаза во вселенной"
-            }
-          ],
-          25: [
-            {
-              src: "photos/IMG_20261211_210401_0752.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "Сходили в дом ветра\n\nзаставили одеть очки"
-            },
-            {
-              src: "photos/IMG_20261211_210428_0839.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "Сходили в дом ветра\n\nзаставили одеть очки"
-            }
-          ],
-          28: [
-            {
-              src: "photos/Screenshot_2026-12-11-21-03-30-54_948cd9899890cbd5c2798760b2b95377.jpg",
-              type: "image", // <-- ИСПРАВЛЕНО с photo
-              note: "<3"
-            }
-          ]
-        }
-      },
-
-      // --- АПРЕЛЬ ---
-      {
-        monthIndex: 3,
-        subtitle: "Самый теплый месяц, и я не про погоду",
-        speech: "Самый теплый месяц, и я не про погоду",
-        days: {
-          7: [
-            {
-              src: "photos/Screenshot_2026-12-11-21-07-32-09_948cd9899890cbd5c2798760b2b95377.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "С днем рождения аришунечка!!"
-            },
-            {
-              src: "photos/VID_20261211_210809_655.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "С днем рождения аришунечка!!"
-            }
-          ],
-          13: [
-            {
-              src: "photos/IMG_20261211_210858_0281.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сняли квартиру"
-            },
-            {
-              src: "photos/IMG_20261211_210902_0532.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сняли квартиру"
-            },
-            {
-              src: "photos/IMG_20261211_210851_0770.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сняли квартиру"
-            },
-            {
-              src: "photos/IMG_20261211_210855_0588.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "бля"
-            },
-            {
-              src: "photos/VID_20261211_210840_348.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "сняли квартиру"
-            }
-          ],
-          17: [
-            {
-              src: "photos/Screenshot_2026-12-11-21-09-24-41_948cd9899890cbd5c2798760b2b95377.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "спасибо любимой <3"
-            }
-          ],
-          23: [
-            {
-              src: "photos/IMG_20261211_211044_0027.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211036_0410.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211041_0190.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211018_0165.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211023_0392.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211051_0594.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211029_0012.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-            {
-              src: "photos/IMG_20261211_211008_0742.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "лежим вместе (дурачки)"
-            },
-          ],
-          27: [
-            {
-              src: "photos/IMG_20261211_211112_0677.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "снова дурачимся"
-            },
-            {
-              src: "photos/IMG_20261211_211138_0638.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "снова дурачимся"
-            },
-            {
-              src: "photos/IMG_20261211_211143_0799.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "снова дурачимся"
-            },
-            {
-              src: "photos/IMG_20261211_211128_0100.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "снова дурачимся"
-            }
-          ],
-          28: [
-            {
-              src: "photos/IMG_20261211_211158_0079.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "ZZZZzzzzZzZZ"
-            },
-            {
-              src: "photos/IMG_20261211_210553_0582.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "ZZZZzzzzZzZZ"
-            }
-          ]
-        }
-      },
-
-      // --- МАЙ ---
-      {
-        monthIndex: 4,
-        subtitle: "Цветущий май",
-        speech: "Май пахнет сиренью и любовью",
-        days: {
-          1: [
-            {
-              src: "photos/video_2026-12-12_16-15-07.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "с первомаем!!"
-            }
-          ],
-          6: [
-            {
-              src: "photos/VID_20261211_211240_705.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: " "
-            }
-          ],
-          8: [
-            {
-              src: "photos/IMG_20261211_211513_0789.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "чат гпт как никогда прав"
-            }
-          ],
-          11: [
-            {
-              src: "photos/IMG_20261211_211300_0175.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/IMG_20261211_212825_0372.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-17.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-18.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-19.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-20 (2).jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-20 (3).jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-21 (2).jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-21.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съездили на базу медиацентра"
-            }
-          ],
-          16: [
-            {
-              src: "photos/IMG_20261211_211324_0993.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили вместе на съемку мод\n\nКак же тогда было жарко"
-            },
-            {
-              src: "photos/IMG_20261211_211335_0525.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили вместе на съемку мод"
-            },
-            {
-              src: "photos/IMG_20261211_211354_0111.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили вместе на съемку мод"
-            },
-            {
-              src: "photos/IMG_20261211_211402_0178.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили вместе на съемку мод"
-            }
-          ],
-          22: [
-            {
-              src: "photos/IMG_20261211_211414_0142.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили погулять и нашли настоящий водопад"
-            }
-          ],
-          25: [
-            {
-              src: "photos/video_2026-12-12_15-52-22.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: ""
-            }
-          ]
-        }
-      },
-
-      // --- ИЮНЬ ---
-      {
-        monthIndex: 5,
-        subtitle: "Наше первое лето",
-        speech: "Наступило лето!! Сессия и прогулки до утра",
-        days: {
-          2: [
-            {
-              src: "photos/IMG_20261211_211527_0375.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "зашли посмотреть на крысок"
-            }
-          ],
-          4: [
-            {
-              src: "photos/IMG_20261211_211534_0708.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "аришуня напоила"
-            },
-            {
-              src: "photos/IMG_20261211_211541_0857.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "аришуня напоила\n\nА тут я не понмю что проиходило"
-            },
-            {
-              src: "photos/IMG_20261211_211545_0340.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "аришуня напоила\n\nА тут я не понмю что проиходило"
-            },
-            {
-              src: "photos/IMG_20261211_211548_0974.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "аришуня напоила\n\nА тут я не понмю что проиходило"
-            }
-          ],
-          9: [
-            {
-              src: "photos/IMG_20261211_211600_0747.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            }
-          ],
-          12: [
-            {
-              src: "photos/IMG_20261211_211703_0268.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            },
-            {
-              src: "photos/IMG_20261211_211708_0232.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            },
-            {
-              src: "photos/IMG_20261211_211700_0107.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            },
-            {
-              src: "photos/IMG_20261211_211636_0391.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            },
-            {
-              src: "photos/IMG_20261211_211628_0855.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            },
-            {
-              src: "photos/IMG_20261211_211714_0932.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "<3"
-            }
-          ],
-          14: [
-            {
-              src: "photos/IMG_20261211_211746_0615.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Отметили день рождения!!"
-            },
-            {
-              src: "photos/IMG_20261211_211805_0881.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Отметили день рождения!!\n\nСходили в Мейли и вкусненько поели"
-            },
-            {
-              src: "photos/IMG_20261211_211743_0736.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Отметили день рождения!!\n\nСпасибо любимой аришечке <3"
-            }
-          ],
-          // Внимание: здесь у вас было два дня "15". Второй заменил первый. Я переименовал второй в 16, чтобы не потерялось фото.
-          15: [
-            {
-              src: "photos/IMG_20261211_211731_0298.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Пошли покупать шарики для алены\n\nДолго стояли у дверей и не могли разойтись"
-            },
-            {
-              src: "photos/IMG_20261211_211727_0756.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Пошли покупать шарики для алены"
-            },
-            {
-              src: "photos/IMG_20261211_211758_0529.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Пошли покупать шарики для алены"
-            }
-          ],
-          16: [ // <-- БЫЛО 15 (дубликат)
-            {
-              src: "photos/IMG_20261211_211816_0849.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "спиздил шарфик"
-            }
-          ],
-          17: [
-            {
-              src: "photos/IMG_20261211_211826_0340.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "когда аришунь?"
-            }
-          ],
-          18: [
-            {
-              src: "photos/IMG_20261211_211836_0713.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_211840_0317.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            }
-          ],
-          20: [
-            {
-              src: "photos/IMG_20261211_211907_0753.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в бар вместе с аней и дашей"
-            },
-            {
-              src: "photos/IMG_20261211_211856_0643.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в бар вместе с аней и дашей"
-            },
-            {
-              src: "photos/IMG_20261211_211849_0676.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в бар вместе с аней и дашей"
-            },
-            {
-              src: "photos/video_2026-12-12_16-38-52.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "сходили в бар вместе с аней и дашей\n\nсидели до 4 утра на крыльце и молчали\nбыло так хорошо и спокойно"
-            }
-          ],
-          22: [
-            {
-              src: "photos/IMG_20261211_211918_0925.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "без контекста очень странно выглядит"
-            },
-            {
-              src: "photos/IMG_20261211_211923_0358.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "без контекста очень странно выглядит"
-            },
-            {
-              src: "photos/IMG_20261211_211927_0712.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "без контекста очень странно выглядит"
-            }
-          ],
-          24: [
-            {
-              src: "photos/video_2026-12-12_16-03-32.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: ""
-            }
-          ],
-          27: [
-            {
-              src: "photos/IMG_20261211_211950_0575.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "день молодежи"
-            },
-            {
-              src: "photos/IMG_20261211_212003_0972.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "день молодежи"
-            },
-            {
-              src: "photos/IMG_20261211_212008_0693.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "день молодежи"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-20.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "день молодежи"
-            }
-          ],
-          28: [
-            {
-              src: "photos/IMG_20261211_212028_0659.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в додопиццу\n\nбыл очень пасмурный день"
-            },
-            {
-              src: "photos/IMG_20261211_212024_0970.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в додопиццу\n\nбыл очень пасмурный день"
-            },
-            {
-              src: "photos/IMG_20261211_212017_0760.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "сходили в додопиццу\n\nбыл очень пасмурный день\nа потом поехали в Макси подбирать новый лук"
-            }
-          ],
-          29: [
-            {
-              src: "photos/IMG_20261211_212042_0455.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_212048_0055.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            }
-          ],
-          30: [
-            {
-              src: "photos/IMG_20261211_212110_0956.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съемки лалаленда"
-            },
-            {
-              src: "photos/IMG_20261211_212413_0221.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съемки лалаленда"
-            },
-            {
-              src: "photos/photo_2026-12-11_13-47-05.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съемки лалаленда"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-42-49.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "съемки лалаленда"
-            },
-            {
-              src: "photos/video_2026-12-12_15-54-05.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "съемки лалаленда"
-            }
-          ]
-        }
-      },
-
-      // --- ИЮЛЬ ---
-      {
-        monthIndex: 6,
-        subtitle: "Долгий месяц не рядом",
-        speech: "Июльское теплое солнце и тоска по друг другу",
-        days: {
-          3: [
-            {
-              src: "photos/IMG_20261211_212240_0288.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "когда нибудь я перегоню"
-            }
-          ],
-          7: [
-            {
-              src: "photos/IMG_20261211_212314_0494.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "играем вместе в стардью вали"
-            },
-            {
-              src: "photos/IMG_20261211_212348_0615.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "играем вместе в стардью вали"
-            }
-          ],
-          15: [
-            {
-              src: "photos/IMG_20261211_212449_0056.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_212519_0337.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: ""
-            }
-          ],
-          26: [
-            {
-              src: "photos/IMG_20261211_212608_0276.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            },
-            {
-              src: "photos/IMG_20261211_212555_0234.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            },
-            {
-              src: "photos/IMG_20261211_212556_0018.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            },
-            {
-              src: "photos/IMG_20261211_212602_0863.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            },
-            {
-              src: "photos/IMG_20261211_212546_0479.jpg", // <-- ДОБАВЛЕНО photos/
-              type: "image",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            },
-            {
-              src: "photos/VID_20261211_211614_636.mp4", // <-- ДОБАВЛЕНО photos/
-              type: "video",
-              note: "Увиделись впервые за месяц\n\nСамый теплый июльский день"
-            }
-          ]
-        }
-      },
-
-      // --- АВГУСТ ---
-      {
-        monthIndex: 7,
-        subtitle: "Звездопады, тёплые ночи и снова тоска",
-        speech: "Август - месяц, когда мы поиграли в Мой червь (2 игрока obby)",
-        days: {
-          3: [
-            {
-              src: "photos/IMG_20261211_212804_0476.jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          7: [
-            {
-              src: "photos/video_2026-12-12_16-37-14.mp4",
-              type: "video",
-              note: ""
-            }
-          ],
-          15: [
-            {
-              src: "photos/photo_2026-12-12_01-42-50 (2).jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          25: [
-            {
-              src: "photos/photo_2026-12-12_01-42-50.jpg",
-              type: "image",
-              note: "ты меня будешь любить если я стану червяком?"
-            }
-          ]
-        }
-      },
-
-      // --- СЕНТЯБРЬ ---
-      {
-        monthIndex: 8,
-        subtitle: "Золотая осень начинается",
-        speech: "Шуршим листьями, пьём вкусный чай и сидим в подъезде",
-        days: {
-          6: [
-            {
-              src: "photos/IMG_20261211_212855_0180.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_212902_0982.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_212905_0684.jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          12: [
-            {
-              src: "photos/IMG_20261211_212937_0142.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_212941_0555.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/VID_20261211_212931_075.mp4",
-              type: "video",
-              note: "все?"
-            }
-          ],
-          15: [
-            {
-              src: "photos/photo_2026-12-12_01-42-51 (2).jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          27: [
-            {
-              src: "photos/IMG_20261211_213030_0867.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_213033_0388.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/IMG_20261211_213035_0708.jpg",
-              type: "image",
-              note: "тут смешная панарама но она не влезла"
-            }
-          ]
-        }
-      },
-
-      // --- ОКТЯБРЬ ---
-      {
-        monthIndex: 9,
-        subtitle: "Осень в самом разгаре",
-        speech: "В октябре особенно тепло рядом с тобой",
-        days: {
-          8: [
-            {
-              src: "photos/IMG_20261211_213101_0653.jpg",
-              type: "image",
-              note: "набил татушечку"
-            }
-          ],
-          17: [
-            {
-              src: "photos/IMG_20261211_213137_0694.jpg",
-              type: "image",
-              note: "съездили в лес"
-            },
-            {
-              src: "photos/IMG_20261211_213142_0423.jpg",
-              type: "image",
-              note: "съездили в лес"
-            },
-            {
-              src: "photos/IMG_20261211_213146_0276.jpg",
-              type: "image",
-              note: "съездили в лес"
-            }
-          ],
-          19: [
-            {
-              src: "photos/photo_2026-12-12_01-42-52 (2).jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          25: [
-            {
-              src: "photos/photo_2026-12-12_01-04-44.jpg",
-              type: "image",
-              note: "провели вечер вместе\n\nсмотрели сверхестественное"
-            },
-            {
-              src: "photos/photo_2026-12-12_01-04-44 (2).jpg",
-              type: "image",
-              note: "провели вечер вместе"
-            }
-          ]
-        }
-      },
-
-      // --- НОЯБРЬ ---
-      {
-        monthIndex: 10,
-        subtitle: "Наши ноябрские посиделки в подъезде",
-        speech: "Ноябрь - время обниматься крепче",
-        days: {
-          11: [
-            {
-              src: "photos/IMG_20261211_213221_0131.jpg",
-              type: "image",
-              note: ""
-            },
-            {
-              src: "photos/photo_2026-12-12_01-42-51.jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          16: [
-            {
-              src: "photos/IMG_20261211_213253_0377.jpg",
-              type: "image",
-              note: "гта 6 вышла"
-            }
-          ],
-          19: [
-            {
-              src: "photos/photo_2026-12-12_01-42-52.jpg",
-              type: "image",
-              note: "наша"
-            }
-          ]
-        }
-      },
-
-      // --- ДЕКАБРЬ ---
-      {
-        monthIndex: 11,
-        subtitle: "Волшебство перед Новым годом",
-        speech: "Вот и прошли весь 2026 вместе!",
-        days: {
-          2: [
-            {
-              src: "photos/IMG_20261211_213302_0239.jpg",
-              type: "image",
-              note: ""
-            }
-          ],
-          12: [
-            {
-              src: "photos/video_2026-12-12_16-32-37.mp4",
-              type: "video",
-              note: "Я люблю тебя, Аришунечка <3"
-            },
-            {
-              src: "photos/video_2026-12-12_16-37-53.mp4",
-              type: "video",
-              note: "Я люблю тебя, Аришунечка <3"
-            }
-          ]
-        }
-      }
-    ];
-
-    const MONTHS_RU = ["ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ", "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ", "ДЕКАБРЬ"];
-    const MONTHS_GENITIVE = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-    const MONTHS_SHORT = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"];
-    const WEEKDAYS_FULL = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
-
-    const SEASONS = {
-      winter: { id: "winter", label: "ЗИМА", icon: "❄️", bgColor: "#cdd9e6", roadColor: "#98a9ba", roadEdge: "#7c8fa3", pineLight: "#3b6e56", pineDark: "#244737", pineCap: "#f2f8fc", roundTreeColor: "#dce8f2", roundTreeCap: "#ffffff", particleColor: "#ffffff", particleType: "snow" },
-      spring: { id: "spring", label: "ВЕСНА", icon: "🌸", bgColor: "#c8e0a8", roadColor: "#c2b69b", roadEdge: "#9c8f75", pineLight: "#4c956c", pineDark: "#2c6e49", pineCap: "#74c69d", roundTreeColor: "#f4c2c2", roundTreeCap: "#ffe5ec", particleColor: "#ffc8dd", particleType: "petal" },
-      summer: { id: "summer", label: "ЛЕТО", icon: "☀️", bgColor: "#8ed17e", roadColor: "#d9c398", roadEdge: "#b39b6d", pineLight: "#388e3c", pineDark: "#1b5e20", pineCap: "#66bb6a", roundTreeColor: "#4caf50", roundTreeCap: "#81c784", particleColor: null, particleType: "none" },
-      autumn: { id: "autumn", label: "ОСЕНЬ", icon: "🍂", bgColor: "#e6c384", roadColor: "#b89365", roadEdge: "#8f6c42", pineLight: "#4f7752", pineDark: "#2f4d31", pineCap: "#739e76", roundTreeColor: "#e65100", roundTreeCap: "#ffb300", particleColor: "#e65100", particleType: "leaf" }
-    };
-
-    function getSeason(monthIdx) {
-      if (monthIdx === 11 || monthIdx <= 1) return SEASONS.winter;
-      if (monthIdx >= 2 && monthIdx <= 4) return SEASONS.spring;
-      if (monthIdx >= 5 && monthIdx <= 7) return SEASONS.summer;
-      return SEASONS.autumn;
+    ctx.save(); ctx.translate(ix, iy);
+    if (isActive || isVisited) {
+      ctx.fillStyle = isActive ? "rgba(255, 224, 102, 0.35)" : "rgba(255, 77, 79, 0.18)";
+      ctx.beginPath(); ctx.ellipse(0, -10, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
     }
+    ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.fillRect(-8, -2, 16, 3);
 
-    // =========================================================================
-    // 2. ГЕНЕРАЦИЯ МИРА
-    // =========================================================================
-    const WORLD_WIDTH = 480 * 8;
-    const canvas = document.getElementById("worldCanvas");
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
+    ctx.save(); ctx.translate(0, -6 + bob);
+    ctx.fillStyle = "#1a1512";
+    ctx.fillRect(-7, -22, 14, 2); ctx.fillRect(-9, -20, 18, 2); ctx.fillRect(-11, -18, 22, 8);
+    ctx.fillRect(-9, -10, 18, 3); ctx.fillRect(-7, -7, 14, 2); ctx.fillRect(-5, -5, 10, 2);
+    ctx.fillRect(-3, -3, 6, 2); ctx.fillRect(-1, -1, 2, 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-7, -20, 14, 2); ctx.fillRect(-9, -18, 18, 8); ctx.fillRect(-7, -10, 14, 3);
+    ctx.fillRect(-5, -7, 10, 2); ctx.fillRect(-3, -5, 6, 2); ctx.fillRect(-1, -3, 2, 2);
+    ctx.fillStyle = "#ff4d4f";
+    ctx.fillRect(-6, -18, 4, 2); ctx.fillRect(2, -18, 4, 2); ctx.fillRect(-7, -16, 14, 4);
+    ctx.fillRect(-5, -12, 10, 2); ctx.fillRect(-3, -10, 6, 2); ctx.fillRect(-1, -8, 2, 2);
+    ctx.fillStyle = "#ff9e9f"; ctx.fillRect(-5, -17, 2, 2);
+    ctx.fillStyle = "#ffd43b"; ctx.fillRect(4, -15, 2, 2);
 
-    function getRoadY(x) { return 172 + Math.sin(x / 210) * 26 + Math.sin(x / 85) * 6; }
-
-    const bgObjects = [];
-    const grassDecorations = [];
-    const houseSpots = [];
-
-    for (let x = 320; x < WORLD_WIDTH - 260; x += 620) {
-      const hx = x;
-      const hy = getRoadY(hx) - 56;
-      houseSpots.push({ x: hx, y: hy });
-      bgObjects.push({ type: 'house', x: hx, y: hy });
+    if (isActive) {
+      ctx.fillStyle = "#1a1512"; ctx.fillRect(-4, -30, 8, 2); ctx.fillRect(-3, -28, 6, 2); ctx.fillRect(-1, -26, 2, 2);
+      ctx.fillStyle = "#ffd43b"; ctx.fillRect(-3, -29, 6, 1); ctx.fillRect(-2, -28, 4, 1); ctx.fillRect(-1, -27, 2, 1);
     }
+    ctx.restore();
 
-    bgObjects.push({ type: 'yearSign', x: 145, y: getRoadY(145) - 34 });
+    ctx.fillStyle = "#2b1a10"; ctx.fillRect(-15, 5, 30, 13);
+    ctx.fillStyle = isActive ? "#ffd43b" : "#f5ecd8"; ctx.fillRect(-14, 6, 28, 11);
 
-    function isNearHouse(x, y, radius = 64) { return houseSpots.some(h => Math.hypot(x - h.x, y - h.y) < radius); }
+    ctx.fillStyle = "#2b1a10";
+    ctx.font = "bold 8px 'Rubik', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(MONTHS_SHORT[monthIdx], 0, 14);
 
-    for (let x = 40; x < WORLD_WIDTH - 40; x += 34) {
-      const roadY = getRoadY(x);
+    ctx.restore();
+  }
 
-      if (Math.random() > 0.35) {
-        const tx = x + (Math.random() - 0.5) * 18;
-        const ty = roadY - 52 - Math.random() * 52;
-        if (!isNearHouse(tx, ty, 68)) bgObjects.push({ type: Math.random() > 0.38 ? 'pine' : 'roundTree', x: tx, y: ty, scale: 0.9 + Math.random() * 0.3 });
-      }
+  function drawSpeechBubble(x, y, text) {
+    if (!text) return;
+    ctx.save();
+    ctx.font = "bold 9px 'Rubik', sans-serif";
+    const textW = ctx.measureText(text).width;
+    const boxW = Math.max(80, Math.round(textW + 20));
+    const boxH = 20;
+    const bx = Math.round(x - boxW / 2);
+    const by = Math.round(y - 44);
 
-      if (Math.random() > 0.38) {
-        const tx = x + (Math.random() - 0.5) * 18;
-        const ty = roadY + 54 + Math.random() * 44;
-        if (!isNearHouse(tx, ty, 68)) bgObjects.push({ type: Math.random() > 0.38 ? 'pine' : 'roundTree', x: tx, y: ty, scale: 0.9 + Math.random() * 0.3 });
-      }
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.fillRect(bx + 2, by + 2, boxW, boxH);
 
-      if (x % 170 < 34) {
-        const lx = x; const ly = roadY - 22;
-        if (!isNearHouse(lx, ly, 46)) bgObjects.push({ type: 'lamp', x: lx, y: ly });
-      }
+    ctx.fillStyle = "#fffdf7";
+    ctx.fillRect(bx, by, boxW, boxH);
 
-      if (Math.random() > 0.25) {
-        const gx = x + Math.random() * 28; const gy = roadY + 26 + Math.random() * 54;
-        if (!isNearHouse(gx, gy, 44)) grassDecorations.push({ x: gx, y: gy, color: Math.random() > 0.5 ? "#ff5252" : "#ffd740" });
-      }
-      if (Math.random() > 0.25) {
-        const gx = x + Math.random() * 28; const gy = roadY - 28 - Math.random() * 54;
-        if (!isNearHouse(gx, gy, 44)) grassDecorations.push({ x: gx, y: gy, color: Math.random() > 0.5 ? "#ff80ab" : "#fff176" });
-      }
+    ctx.strokeStyle = "#2b2118";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, boxW - 1, boxH - 1);
+
+    const tx = Math.round(x);
+    ctx.fillStyle = "#fffdf7";
+    ctx.fillRect(tx - 3, by + boxH - 1, 6, 3);
+    ctx.fillStyle = "#2b2118";
+    ctx.fillRect(tx - 4, by + boxH, 1, 2);
+    ctx.fillRect(tx + 3, by + boxH, 1, 2);
+    ctx.fillRect(tx - 2, by + boxH + 2, 4, 1);
+
+    ctx.fillStyle = "#221c16";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, Math.round(x), by + Math.round(boxH / 2) + 1);
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 5. ЧАСТИЦЫ И ЭФФЕКТЫ
+  // =========================================================================
+  const particles = Array.from({ length: 75 }, () => ({
+    x: Math.random() * 480, y: Math.random() * 270, speedY: 0.35 + Math.random() * 0.85, speedX: -0.3 + Math.random() * 0.6, size: Math.random() > 0.6 ? 2 : 1
+  }));
+  const footPuffs = [];
+  const arrivalHearts = [];
+
+  function spawnArrivalHearts(worldX, worldY) {
+    for (let i = 0; i < 5; i++) arrivalHearts.push({ x: worldX + (Math.random() - 0.5) * 20, y: worldY - 22 - Math.random() * 8, vy: -0.35 - Math.random() * 0.3, life: 1 });
+  }
+
+  function updateAndDrawParticles(season) {
+    if (season.particleType === "none" || !season.particleColor) return;
+    particles.forEach(p => {
+      p.y += p.speedY; p.x += p.speedX + Math.sin(p.y / 24) * 0.25;
+      if (p.y > 270) { p.y = -4; p.x = Math.random() * 480; }
+      if (p.x > 480) p.x = 0; if (p.x < 0) p.x = 480;
+      ctx.fillStyle = season.particleColor;
+      const w = season.particleType === "leaf" ? p.size + 1 : p.size;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), w, p.size);
+    });
+  }
+
+  function updateAndDrawEffects(camX) {
+    for (let i = footPuffs.length - 1; i >= 0; i--) {
+      const f = footPuffs[i]; f.life -= 0.04;
+      if (f.life <= 0) { footPuffs.splice(i, 1); continue; }
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.life * 0.55})`;
+      ctx.fillRect(Math.round(f.x - camX), Math.round(f.y), 2, 2);
     }
-
-    bgObjects.sort((a, b) => a.y - b.y);
-
-    const checkpoints = [];
-    const xStart = 280; const xEnd = WORLD_WIDTH - 220;
-    const stepX = (xEnd - xStart) / 11;
-
-    for (let i = 0; i < 12; i++) {
-      const cx = Math.round(xStart + stepX * i);
-      checkpoints.push({ x: cx, y: getRoadY(cx), monthIdx: i });
+    for (let i = arrivalHearts.length - 1; i >= 0; i--) {
+      const h = arrivalHearts[i]; h.y += h.vy; h.life -= 0.022;
+      if (h.life <= 0) { arrivalHearts.splice(i, 1); continue; }
+      const hx = Math.round(h.x - camX), hy = Math.round(h.y);
+      ctx.fillStyle = `rgba(255, 77, 79, ${h.life})`;
+      ctx.fillRect(hx - 2, hy, 2, 2); ctx.fillRect(hx + 1, hy, 2, 2);
+      ctx.fillRect(hx - 3, hy + 1, 6, 2); ctx.fillRect(hx - 2, hy + 3, 4, 1); ctx.fillRect(hx - 1, hy + 4, 2, 1);
     }
+  }
 
-    // =========================================================================
-    // 3. ПИКСЕЛЬНЫЕ СПРАЙТЫ (ИСПРАВЛЕНЫ НОГИ НИКИТЫ)
-    // =========================================================================
-    const PALETTE = {
-      O: "#1a1512", H: "#422615", h: "#5c361e", S: "#f7c6a3", R: "#f28b82", E: "#1a1512", M: "#d97b66", 
-      W: "#ffffff", w: "#e6ecf2", P: "#2b3a55", D: "#f4c430", d: "#d4a017", B: "#6e3b1b"
-    };
+  // =========================================================================
+  // 6. ЛОГИКА
+  // =========================================================================
+  let gameStarted = false;
+  let playerPos = { x: 110, y: getRoadY(110) };
+  let targetPos = { x: 110, y: getRoadY(110) };
+  let camX = 0, isWalking = false, walkPhase = 0, stepCooldown = 0, facingLeft = false;
+  let currentMonthIdx = 0, openModalAfterWalk = false, currentSpeech = CONFIG.startSpeech;
+  const visitedMonths = new Set();
+  const viewedMemories = new Set();
 
-    // Стойка Никиты
-    const NIKITA_IDLE = [
-      "....OOOOOO....",
-      "...OHhhhhHO...",
-      "..OHHHHHHHHO..",
-      "..OHHHHHHHHO..",
-      "..OHSSSSSSHO..",
-      "..OSSSSSSSSO..",
-      "..OSSESSESSO..",
-      "..ORSSSSSSRO..",
-      "...OSSMMSSO...",
-      "....OOOOOO....",
-      "..OOWWWWWWOO..",
-      ".OSOWWWWWwOSO.",
-      ".OSOWWWWWwOSO.",
-      ".O.OWWWWWwO.O.",
-      "....OWWWWwO...",
-      "....PPPPPPP...",
-      "....PPO.OPP...",
-      "....PPO.OPP...",
-      "....PPO.OPP...",
-      "....BBO.OBB...",
-      "....OOO.OOO..."
-    ];
+  function updateHud() {
+    document.getElementById("hudCount").textContent = visitedMonths.size;
+    const grid = document.getElementById("monthsHudGrid");
+    grid.innerHTML = MONTHS_SHORT.map((m, i) => {
+      const classes = [];
+      if (visitedMonths.has(i)) classes.push("visited");
+      if (i === currentMonthIdx && visitedMonths.size > 0) classes.push("active");
+      return `<button class="${classes.join(" ")}" data-month="${i}">${m}</button>`;
+    }).join("");
 
-    // Шаг 1 (поднимается левая нога)
-    const NIKITA_STEP_A = [
-      "....OOOOOO....",
-      "...OHhhhhHO...",
-      "..OHHHHHHHHO..",
-      "..OHHHHHHHHO..",
-      "..OHSSSSSSHO..",
-      "..OSSSSSSSSO..",
-      "..OSSESSESSO..",
-      "..ORSSSSSSRO..",
-      "...OSSMMSSO...",
-      "....OOOOOO....",
-      "..OOWWWWWWOO..",
-      ".OSOWWWWWwOSO.",
-      ".OSOWWWWWwOSO.",
-      ".O.OWWWWWwO.O.",
-      "....OWWWWwO...",
-      "...OPPPPPPPO..",
-      "...OPPO.OPPO..",
-      "...OPPO.OPPO..",
-      "...OBBO.OPPO..",
-      "...OOOO.OPPO..",
-      "........OBBO.."
-    ];
-
-    // Шаг 2 (поднимается правая нога)
-    const NIKITA_STEP_B = [
-      "....OOOOOO....",
-      "...OHhhhhHO...",
-      "..OHHHHHHHHO..",
-      "..OHHHHHHHHO..",
-      "..OHSSSSSSHO..",
-      "..OSSSSSSSSO..",
-      "..OSSESSESSO..",
-      "..ORSSSSSSRO..",
-      "...OSSMMSSO...",
-      "....OOOOOO....",
-      "..OOWWWWWWOO..",
-      ".OSOWWWWWwOSO.",
-      ".OSOWWWWWwOSO.",
-      ".O.OWWWWWwO.O.",
-      "....OWWWWwO...",
-      "...OPPPPPPPO..",
-      "...OPPO.OPPO..",
-      "...OPPO.OPPO..",
-      "...OPPO.OBBO..",
-      "...OPPO.OOOO..",
-      "...OBBO......."
-    ];
-
-    const ARISHA_IDLE = [
-      "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", 
-      "..OHSSSSSSHO..", "..OHSESSESHO..", "..OHRSSSSRHO..", "...OHSMMShO...", "...OOOOOOOO...", 
-      "..OODDDDDDOO..", ".OSOHDDDDHOSO.", ".OSOHDdDDHOSO.", ".O.OODDDDOO.O.", "...OODDDDDOO..", 
-      "..OODDDDDDDOO.", ".OODDDDDDDDDOO", ".OOOOOOOOOOOOO", "....OBB.BBO...", "....OOO.OOO...", 
-      ".............."
-    ];
-
-    const ARISHA_STEP = [
-      "....OOOOOO....", "...OHhhhhHO...", "..OHHHHHHHHO..", "..OHHHHHHHHO..", "..OHSSSSSSHO..", 
-      "..OHSSSSSSHO..", "..OHSESSESHO..", "..OHRSSSSRHO..", "...OHSMMShO...", "...OOOOOOOO...", 
-      "..OODDDDDDOO..", ".OSOHDDDDHOSO.", ".OSOHDdDDHOSO.", ".O.OODDDDOO.O.", "...OODDDDDOO..", 
-      "..OODDDDDDDOO.", ".OODDDDDDDDDOO", ".OOOOOOOOOOOOO", "...OBB...BBO..", "...OOO...OOO..", 
-      ".............."
-    ];
-
-    function drawSprite(matrix, x, y, flip) {
-      const h = matrix.length, w = matrix[0].length;
-      const startX = Math.round(x - w / 2), startY = Math.round(y - h);
-
-      ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
-      ctx.beginPath(); ctx.ellipse(Math.round(x), Math.round(y - 1), 6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
-
-      for (let r = 0; r < h; r++) {
-        for (let c = 0; c < w; c++) {
-          const ch = matrix[r][flip ? w - 1 - c : c];
-          if (ch !== ".") {
-            ctx.fillStyle = PALETTE[ch] || "#ff00ff";
-            ctx.fillRect(startX + c, startY + r, 1, 1);
-          }
-        }
-      }
-    }
-
-    // =========================================================================
-    // 4. ОТРИСОВКА (ЧЕТКИЙ ТЕКСТ)
-    // =========================================================================
-    function drawPineTree(x, y, scale, season) {
-      ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(scale, scale);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.16)"; ctx.fillRect(-13, -1, 26, 4);
-      ctx.fillStyle = "#5c3a21"; ctx.fillRect(-2, -7, 4, 7);
-      ctx.fillStyle = "#3b2312"; ctx.fillRect(0, -7, 2, 7);
-
-      const drawVolumetricTier = (yTop, yBottom, halfW) => {
-        const h = yBottom - yTop;
-        for (let row = 0; row < h; row++) {
-          const progress = (row + 1) / h;
-          const span = Math.max(1, Math.round(halfW * progress));
-          const py = yTop + row;
-          ctx.fillStyle = season.pineLight; ctx.fillRect(-span, py, span, 1);
-          ctx.fillStyle = season.pineDark; ctx.fillRect(0, py, span, 1);
-        }
-        ctx.fillStyle = season.pineDark; ctx.fillRect(-halfW + 1, yBottom, Math.max(2, halfW * 2 - 2), 1);
-      };
-
-      drawVolumetricTier(-19, -7, 14); drawVolumetricTier(-28, -16, 11); drawVolumetricTier(-36, -25, 7);
-      ctx.fillStyle = season.pineCap; ctx.fillRect(-2, -38, 4, 3); ctx.fillRect(-1, -39, 2, 2);
-      ctx.restore();
-    }
-
-    function drawRoundTree(x, y, scale, season) {
-      ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(scale, scale);
-      ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.beginPath(); ctx.ellipse(0, 0, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#5c3a21"; ctx.fillRect(-2, -12, 4, 12);
-      ctx.fillStyle = season.roundTreeColor; ctx.fillRect(-10, -28, 20, 16); ctx.fillRect(-12, -25, 24, 10); ctx.fillRect(-7, -31, 14, 20);
-      ctx.fillStyle = season.roundTreeCap; ctx.fillRect(-9, -29, 18, 6); ctx.fillRect(-6, -31, 12, 3);
-      ctx.restore();
-    }
-
-    function drawLamp(x, y, timeSec) {
-      const ix = Math.round(x), iy = Math.round(y);
-      const glowPulse = 0.38 + Math.sin(timeSec * 3 + ix) * 0.05;
-      ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(ix - 3, iy - 1, 6, 2);
-      ctx.fillStyle = "#2b2b2b"; ctx.fillRect(ix - 1, iy - 26, 2, 26); ctx.fillRect(ix - 3, iy - 27, 6, 2);
-      ctx.fillStyle = "#ffd43b"; ctx.fillRect(ix - 2, iy - 25, 4, 4);
-      const grad = ctx.createRadialGradient(ix, iy - 23, 2, ix, iy - 23, 25);
-      grad.addColorStop(0, `rgba(255, 220, 80, ${glowPulse})`); grad.addColorStop(1, "rgba(255, 220, 80, 0)");
-      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(ix, iy - 23, 25, 0, Math.PI * 2); ctx.fill();
-    }
-
-    function drawHouse(x, y) {
-      const ix = Math.round(x), iy = Math.round(y);
-      ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(ix - 22, iy + 13, 44, 5);
-      ctx.fillStyle = "#ebd7b7"; ctx.fillRect(ix - 20, iy - 11, 30, 25);
-      ctx.fillStyle = "#d4bc96"; ctx.fillRect(ix + 10, iy - 11, 10, 25);
-      ctx.fillStyle = "#c2a77e"; ctx.fillRect(ix - 20, iy + 11, 40, 3);
-      ctx.fillStyle = "#9c4738"; ctx.beginPath(); ctx.moveTo(ix - 24, iy - 11); ctx.lineTo(ix, iy - 26); ctx.lineTo(ix + 2, iy - 11); ctx.fill();
-      ctx.fillStyle = "#783124"; ctx.beginPath(); ctx.moveTo(ix, iy - 26); ctx.lineTo(ix + 24, iy - 11); ctx.lineTo(ix, iy - 11); ctx.fill();
-      ctx.fillStyle = "#6e2c20"; ctx.fillRect(ix + 10, iy - 25, 5, 9);
-      ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 14, iy - 7, 11, 11);
-      ctx.fillStyle = "#ffe082"; ctx.fillRect(ix - 13, iy - 6, 9, 9);
-      ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 9, iy - 6, 1, 9); ctx.fillRect(ix - 13, iy - 2, 9, 1);
-      ctx.fillStyle = "#5d4037"; ctx.fillRect(ix + 5, iy - 1, 8, 15);
-      ctx.fillStyle = "#ffd43b"; ctx.fillRect(ix + 11, iy + 6, 1, 2);
-    }
-
-    function drawYearSign(x, y) {
-      const ix = Math.round(x), iy = Math.round(y);
-      ctx.fillStyle = "#3a2618"; ctx.fillRect(ix - 14, iy + 6, 3, 12); ctx.fillRect(ix + 11, iy + 6, 3, 12);
-      ctx.fillStyle = "#5c3d28"; ctx.fillRect(ix - 20, iy - 8, 40, 15);
-      ctx.strokeStyle = "#2b1a10"; ctx.lineWidth = 1; ctx.strokeRect(ix - 20, iy - 8, 40, 15);
-      ctx.fillStyle = "#fff8e7"; ctx.font = "7px 'Press Start 2P'"; ctx.textAlign = "center"; ctx.fillText(String(CONFIG.year), ix, iy + 3);
-    }
-
-    function drawGrassDecor(x, y, color, season) {
-      const ix = Math.round(x), iy = Math.round(y);
-      if (season.id === "winter") {
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(ix, iy, 4, 2); ctx.fillRect(ix + 1, iy - 1, 2, 1);
-      } else if (season.id === "spring" || season.id === "summer") {
-        ctx.fillStyle = "#388e3c"; ctx.fillRect(ix + 1, iy, 1, 3);
-        ctx.fillStyle = color; ctx.fillRect(ix, iy - 2, 3, 2);
-      } else {
-        ctx.fillStyle = "#d84315"; ctx.fillRect(ix, iy, 2, 1); ctx.fillRect(ix + 2, iy + 1, 2, 1);
-      }
-    }
-
-    // Сердечко-станция
-    function drawHeartStation(x, y, monthIdx, isVisited, isActive, timeSec) {
-      const ix = Math.round(x), iy = Math.round(y);
-      const bob = isActive ? Math.round(Math.sin(timeSec * 5) * 2) : 0;
-
-      ctx.save(); ctx.translate(ix, iy);
-      if (isActive || isVisited) {
-        ctx.fillStyle = isActive ? "rgba(255, 224, 102, 0.35)" : "rgba(255, 77, 79, 0.18)";
-        ctx.beginPath(); ctx.ellipse(0, -10, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.fillRect(-8, -2, 16, 3);
-
-      ctx.save(); ctx.translate(0, -6 + bob);
-      // Обводка
-      ctx.fillStyle = "#1a1512";
-      ctx.fillRect(-7, -22, 14, 2); ctx.fillRect(-9, -20, 18, 2); ctx.fillRect(-11, -18, 22, 8);
-      ctx.fillRect(-9, -10, 18, 3); ctx.fillRect(-7, -7, 14, 2); ctx.fillRect(-5, -5, 10, 2);
-      ctx.fillRect(-3, -3, 6, 2); ctx.fillRect(-1, -1, 2, 2);
-      // Белый фон (если нужно)
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-7, -20, 14, 2); ctx.fillRect(-9, -18, 18, 8); ctx.fillRect(-7, -10, 14, 3);
-      ctx.fillRect(-5, -7, 10, 2); ctx.fillRect(-3, -5, 6, 2); ctx.fillRect(-1, -3, 2, 2);
-      // Красное сердце
-      ctx.fillStyle = "#ff4d4f";
-      ctx.fillRect(-6, -18, 4, 2); ctx.fillRect(2, -18, 4, 2); ctx.fillRect(-7, -16, 14, 4);
-      ctx.fillRect(-5, -12, 10, 2); ctx.fillRect(-3, -10, 6, 2); ctx.fillRect(-1, -8, 2, 2);
-      // Блики
-      ctx.fillStyle = "#ff9e9f"; ctx.fillRect(-5, -17, 2, 2);
-      ctx.fillStyle = "#ffd43b"; ctx.fillRect(4, -15, 2, 2);
-      
-      // Восклицательный знак над активной станцией
-      if (isActive) {
-        ctx.fillStyle = "#1a1512"; ctx.fillRect(-4, -30, 8, 2); ctx.fillRect(-3, -28, 6, 2); ctx.fillRect(-1, -26, 2, 2);
-        ctx.fillStyle = "#ffd43b"; ctx.fillRect(-3, -29, 6, 1); ctx.fillRect(-2, -28, 4, 1); ctx.fillRect(-1, -27, 2, 1);
-      }
-      ctx.restore();
-
-      // Табличка снизу
-      ctx.fillStyle = "#2b1a10"; ctx.fillRect(-15, 5, 30, 13);
-      ctx.fillStyle = isActive ? "#ffd43b" : "#f5ecd8"; ctx.fillRect(-14, 6, 28, 11);
-      
-      // ИСПОЛЬЗУЕМ ШРИФТ RUBIK ЧТОБЫ БЫЛО ЧЕТКО
-      ctx.fillStyle = "#2b1a10"; 
-      ctx.font = "bold 8px 'Rubik', sans-serif"; 
-      ctx.textAlign = "center"; 
-      ctx.fillText(MONTHS_SHORT[monthIdx], 0, 14);
-      
-      ctx.restore();
-    }
-
-    // Облачко диалога (ИСПРАВЛЕНО: четкий шрифт)
-    function drawSpeechBubble(x, y, text) {
-      if (!text) return;
-      ctx.save();
-      
-      // Шрифт покрупнее и без сглаживания (Rubik)
-      ctx.font = "bold 9px 'Rubik', sans-serif";
-      const textW = ctx.measureText(text).width;
-      const boxW = Math.max(80, Math.round(textW + 20));
-      const boxH = 20;
-      
-      // Округляем координаты для четкости
-      const bx = Math.round(x - boxW / 2);
-      const by = Math.round(y - 44);
-
-      // Тень
-      ctx.fillStyle = "rgba(0,0,0,0.25)";
-      ctx.fillRect(bx + 2, by + 2, boxW, boxH);
-
-      // Фон
-      ctx.fillStyle = "#fffdf7";
-      ctx.fillRect(bx, by, boxW, boxH);
-      
-      // Рамка
-      ctx.strokeStyle = "#2b2118";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(bx + 0.5, by + 0.5, boxW - 1, boxH - 1);
-
-      // Хвостик
-      const tx = Math.round(x);
-      ctx.fillStyle = "#fffdf7";
-      ctx.fillRect(tx - 3, by + boxH - 1, 6, 3);
-      ctx.fillStyle = "#2b2118";
-      ctx.fillRect(tx - 4, by + boxH, 1, 2);
-      ctx.fillRect(tx + 3, by + boxH, 1, 2);
-      ctx.fillRect(tx - 2, by + boxH + 2, 4, 1);
-
-      // Текст
-      ctx.fillStyle = "#221c16";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(text, Math.round(x), by + Math.round(boxH / 2) + 1);
-      
-      ctx.restore();
-    }
-
-    // =========================================================================
-    // 5. ЧАСТИЦЫ И ЭФФЕКТЫ
-    // =========================================================================
-    const particles = Array.from({ length: 75 }, () => ({
-      x: Math.random() * 480, y: Math.random() * 270, speedY: 0.35 + Math.random() * 0.85, speedX: -0.3 + Math.random() * 0.6, size: Math.random() > 0.6 ? 2 : 1
-    }));
-    const footPuffs = [];
-    const arrivalHearts = [];
-
-    function spawnArrivalHearts(worldX, worldY) {
-      for (let i = 0; i < 5; i++) arrivalHearts.push({ x: worldX + (Math.random() - 0.5) * 20, y: worldY - 22 - Math.random() * 8, vy: -0.35 - Math.random() * 0.3, life: 1 });
-    }
-
-    function updateAndDrawParticles(season) {
-      if (season.particleType === "none" || !season.particleColor) return;
-      particles.forEach(p => {
-        p.y += p.speedY; p.x += p.speedX + Math.sin(p.y / 24) * 0.25;
-        if (p.y > 270) { p.y = -4; p.x = Math.random() * 480; }
-        if (p.x > 480) p.x = 0; if (p.x < 0) p.x = 480;
-        ctx.fillStyle = season.particleColor;
-        const w = season.particleType === "leaf" ? p.size + 1 : p.size;
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), w, p.size);
+    grid.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = Number(btn.dataset.month);
+        startWalkTo(m, true);
       });
-    }
-
-    function updateAndDrawEffects(camX) {
-      for (let i = footPuffs.length - 1; i >= 0; i--) {
-        const f = footPuffs[i]; f.life -= 0.04;
-        if (f.life <= 0) { footPuffs.splice(i, 1); continue; }
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.life * 0.55})`;
-        ctx.fillRect(Math.round(f.x - camX), Math.round(f.y), 2, 2);
-      }
-      for (let i = arrivalHearts.length - 1; i >= 0; i--) {
-        const h = arrivalHearts[i]; h.y += h.vy; h.life -= 0.022;
-        if (h.life <= 0) { arrivalHearts.splice(i, 1); continue; }
-        const hx = Math.round(h.x - camX), hy = Math.round(h.y);
-        ctx.fillStyle = `rgba(255, 77, 79, ${h.life})`;
-        ctx.fillRect(hx - 2, hy, 2, 2); ctx.fillRect(hx + 1, hy, 2, 2);
-        ctx.fillRect(hx - 3, hy + 1, 6, 2); ctx.fillRect(hx - 2, hy + 3, 4, 1); ctx.fillRect(hx - 1, hy + 4, 2, 1);
-      }
-    }
-
-    // =========================================================================
-    // 6. ЛОГИКА
-    // =========================================================================
-    let gameStarted = false;
-    let playerPos = { x: 110, y: getRoadY(110) };
-    let targetPos = { x: 110, y: getRoadY(110) };
-    let camX = 0, isWalking = false, walkPhase = 0, stepCooldown = 0, facingLeft = false;
-    let currentMonthIdx = 0, openModalAfterWalk = false, currentSpeech = CONFIG.startSpeech;
-    const visitedMonths = new Set();
-    const viewedMemories = new Set();
-
-    function updateHud() {
-      document.getElementById("hudCount").textContent = visitedMonths.size;
-      const grid = document.getElementById("monthsHudGrid");
-      grid.innerHTML = MONTHS_SHORT.map((m, i) => {
-        const classes = [];
-        if (visitedMonths.has(i)) classes.push("visited");
-        if (i === currentMonthIdx && visitedMonths.size > 0) classes.push("active");
-        return `<button class="${classes.join(" ")}" data-month="${i}">${m}</button>`;
-      }).join("");
-
-      grid.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const m = Number(btn.dataset.month);
-          startWalkTo(m, true);
-        });
-      });
-
-      const season = getSeason(currentMonthIdx);
-      document.getElementById("seasonIcon").textContent = season.icon;
-      document.getElementById("seasonLabel").textContent = season.label;
-
-      const nextBtn = document.getElementById("nextMonthBtn");
-      if (isWalking) { nextBtn.textContent = "ИДЁМ..."; nextBtn.disabled = true; }
-      else {
-        nextBtn.disabled = false;
-        if (visitedMonths.size === 0) nextBtn.textContent = `▶ В ПУТЬ: ${MONTHS_RU[0]}`;
-        else if (currentMonthIdx < 11) nextBtn.textContent = `▶ ДАЛЬШЕ: ${MONTHS_RU[currentMonthIdx + 1]}`;
-        else nextBtn.textContent = "❤️ К ФИНАЛУ";
-      }
-    }
-
-    function startWalkTo(idx, openCal = true) {
-      if (isWalking) return;
-      currentMonthIdx = idx;
-      openModalAfterWalk = openCal;
-      targetPos = { x: checkpoints[idx].x - 24, y: checkpoints[idx].y };
-      facingLeft = targetPos.x < playerPos.x;
-      isWalking = true; currentSpeech = "";
-      updateHud();
-    }
-
-    canvas.addEventListener("click", (e) => {
-      if (!gameStarted || isWalking) return;
-      const rect = canvas.getBoundingClientRect();
-      const clickX = ((e.clientX - rect.left) / rect.width) * canvas.width + camX;
-      const clickY = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      for (const cp of checkpoints) {
-        if (Math.abs(clickX - cp.x) < 24 && Math.abs(clickY - cp.y) < 32) { startWalkTo(cp.monthIdx, true); break; }
-      }
     });
 
-    function updatePhysics() {
-      if (isWalking) {
-        const dx = targetPos.x - playerPos.x;
-        if (Math.abs(dx) <= 2.2) {
-          playerPos.x = targetPos.x; playerPos.y = getRoadY(playerPos.x);
-          isWalking = false; visitedMonths.add(currentMonthIdx);
-          currentSpeech = MEMORIES_DATA[currentMonthIdx]?.speech || "";
-          spawnArrivalHearts(checkpoints[currentMonthIdx].x, checkpoints[currentMonthIdx].y);
-          updateHud();
-          if (openModalAfterWalk) setTimeout(() => openMonthCalendar(currentMonthIdx), 420);
-        } else {
-          const speed = 2.35;
-          playerPos.x += Math.sign(dx) * speed; playerPos.y = getRoadY(playerPos.x);
-          walkPhase += 0.22;
-          stepCooldown--;
-          if (stepCooldown <= 0) {
-            stepCooldown = 11;
-            footPuffs.push({ x: playerPos.x - Math.sign(dx) * 6, y: playerPos.y - 1, life: 1 });
-          }
-        }
-      }
-      requestAnimationFrame(updatePhysics);
+    const season = getSeason(currentMonthIdx);
+    document.getElementById("seasonIcon").textContent = season.icon;
+    document.getElementById("seasonLabel").textContent = season.label;
+
+    const nextBtn = document.getElementById("nextMonthBtn");
+    if (isWalking) { nextBtn.textContent = "ИДЁМ..."; nextBtn.disabled = true; }
+    else {
+      nextBtn.disabled = false;
+      if (visitedMonths.size === 0) nextBtn.textContent = `▶ В ПУТЬ: ${MONTHS_RU[0]}`;
+      else if (currentMonthIdx < 11) nextBtn.textContent = `▶ ДАЛЬШЕ: ${MONTHS_RU[currentMonthIdx + 1]}`;
+      else nextBtn.textContent = "❤️ К ФИНАЛУ";
     }
+  }
 
-    function renderWorld(nowMs) {
-      const timeSec = nowMs / 1000;
-      const season = getSeason(currentMonthIdx);
-
-      ctx.fillStyle = season.bgColor; ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const targetCamX = playerPos.x - canvas.width * 0.36;
-      camX += (targetCamX - camX) * 0.1;
-      camX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, camX));
-
-      ctx.fillStyle = season.roadEdge;
-      for (let x = Math.floor(camX / 4) * 4; x < camX + canvas.width + 8; x += 4) {
-        ctx.fillRect(Math.round(x - camX), Math.round(getRoadY(x) - 18), 5, 36);
-      }
-      ctx.fillStyle = season.roadColor;
-      for (let x = Math.floor(camX / 4) * 4; x < camX + canvas.width + 8; x += 4) {
-        ctx.fillRect(Math.round(x - camX), Math.round(getRoadY(x) - 14), 5, 28);
-      }
-
-      grassDecorations.forEach(obj => {
-        const sx = obj.x - camX; if (sx < -15 || sx > canvas.width + 15) return;
-        drawGrassDecor(sx, obj.y, obj.color, season);
-      });
-
-      bgObjects.forEach(obj => {
-        const sx = obj.x - camX; if (sx < -80 || sx > canvas.width + 80) return;
-        if (obj.type === 'pine') drawPineTree(sx, obj.y, obj.scale, season);
-        else if (obj.type === 'roundTree') drawRoundTree(sx, obj.y, obj.scale, season);
-        else if (obj.type === 'lamp') drawLamp(sx, obj.y, timeSec);
-        else if (obj.type === 'house') drawHouse(sx, obj.y);
-        else if (obj.type === 'yearSign') drawYearSign(sx, obj.y);
-      });
-
-      checkpoints.forEach((cp, idx) => {
-        const sx = cp.x - camX; if (sx < -40 || sx > canvas.width + 40) return;
-        drawHeartStation(sx, cp.y, idx, visitedMonths.has(idx), idx === currentMonthIdx, timeSec);
-      });
-
-      const arishaSX = playerPos.x - camX - 9;
-      const nikitaSX = playerPos.x - camX + 9;
-      const bobA = isWalking ? Math.abs(Math.sin(walkPhase)) * 1.1 : 0;
-      const bobN = isWalking ? Math.abs(Math.sin(walkPhase + 1.4)) * 1.1 : 0;
-
-      const frameA = isWalking && Math.sin(walkPhase) > 0 ? ARISHA_STEP : ARISHA_IDLE;
-      let frameN = NIKITA_IDLE;
-      if (isWalking) {
-        const s = Math.sin(walkPhase + 1.4);
-        frameN = s > 0.25 ? NIKITA_STEP_A : s < -0.25 ? NIKITA_STEP_B : NIKITA_IDLE;
-      }
-
-      drawSprite(frameA, arishaSX, playerPos.y - bobA, facingLeft);
-      drawSprite(frameN, nikitaSX, playerPos.y - bobN, facingLeft);
-
-      updateAndDrawEffects(camX);
-
-      if (gameStarted && !isWalking && currentSpeech) {
-        drawSpeechBubble(playerPos.x - camX, playerPos.y, currentSpeech);
-      }
-
-      updateAndDrawParticles(season);
-      requestAnimationFrame(renderWorld);
-    }
-
-    // =========================================================================
-    // 7. КАЛЕНДАРЬ И ВОСПОМИНАНИЯ
-    // =========================================================================
-    const PIXEL_HEART_SVG = `<svg class="day-center-heart" viewBox="0 0 11 10" xmlns="http://www.w3.org/2000/svg"><path d="M1 1h3v1h3V1h3v3H9v2H8v1H7v1H6v1H5V8H4V7H3V6H2V4H1V1z" fill="#ffffff"/></svg>`;
-    function normalizeDayEntries(entry) { return !entry ? [] : (Array.isArray(entry) ? entry : [entry]); }
-
-    function openMonthCalendar(mIdx) {
-      const data = MEMORIES_DATA[mIdx];
-      const season = getSeason(mIdx);
-
-      document.getElementById("calMonthTitle").textContent = `${MONTHS_RU[mIdx]} ${CONFIG.year}`;
-      document.getElementById("calMonthSubtitle").textContent = data.subtitle || "Нажми на день с фотографией";
-      document.getElementById("calSeasonTag").textContent = season.label;
-
-      const weekdaysRow = document.getElementById("weekdaysRow");
-      weekdaysRow.innerHTML = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"].map(d => `<div>${d}</div>`).join("");
-
-      const daysGrid = document.getElementById("daysGrid");
-      daysGrid.innerHTML = "";
-
-      const firstDay = new Date(CONFIG.year, mIdx, 1).getDay();
-      const offset = firstDay === 0 ? 6 : firstDay - 1;
-      const daysInMonth = new Date(CONFIG.year, mIdx + 1, 0).getDate();
-
-      for (let i = 0; i < offset; i++) daysGrid.innerHTML += `<div class="day-cell empty"></div>`;
-
-      let totalEntries = 0, viewedEntries = 0;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const entries = normalizeDayEntries(data.days[d]);
-        const cell = document.createElement("div");
-
-        if (entries.length > 0) {
-          totalEntries += entries.length;
-          entries.forEach((_, idx) => { if (viewedMemories.has(`${mIdx}-${d}-${idx}`)) viewedEntries++; });
-          cell.className = "day-cell has-memory";
-          cell.innerHTML = `<span class="day-num-pill">${d}</span><span class="day-status-dot"></span>${PIXEL_HEART_SVG}${entries.length > 1 ? `<span class="day-multi-badge">×${entries.length}</span>` : ""}`;
-          cell.addEventListener("click", () => openMemoryCard(mIdx, d, entries, 0));
-        } else {
-          cell.className = "day-cell";
-          cell.innerHTML = `<span>${d}</span>`;
-        }
-        daysGrid.appendChild(cell);
-      }
-
-      document.getElementById("viewedCount").textContent = viewedEntries;
-      document.getElementById("totalMonthCount").textContent = totalEntries;
-      document.getElementById("calendarModal").classList.remove("hidden");
-    }
-
-    let activeMemoryContext = null;
-
-    function openMemoryCard(mIdx, dayNum, entries, slideIdx) {
-      activeMemoryContext = { mIdx, dayNum, entries, slideIdx };
-      const item = entries[slideIdx];
-      viewedMemories.add(`${mIdx}-${dayNum}-${slideIdx}`);
-
-      const mediaBox = document.getElementById("memoryMediaBox");
-      if (item.type === "video") mediaBox.innerHTML = `<video src="${item.src}" controls autoplay loop playsinline></video>`;
-      else mediaBox.innerHTML = `<img src="${item.src}" alt="Воспоминание" />`;
-
-      document.getElementById("polaroidCaption").textContent = item.caption || `${String(dayNum).padStart(2, "0")}.${String(mIdx + 1).padStart(2, "0")}.${CONFIG.year}`;
-      document.getElementById("memoryNote").textContent = item.note || "";
-
-      const dateObj = new Date(CONFIG.year, mIdx, dayNum);
-      const weekday = WEEKDAYS_FULL[dateObj.getDay()];
-      document.getElementById("memoryDate").textContent = `${dayNum} ${MONTHS_GENITIVE[mIdx]} ${CONFIG.year}, ${weekday}`;
-
-      const switcher = document.getElementById("slideSwitcher");
-      if (entries.length > 1) {
-        switcher.style.display = "flex";
-        document.getElementById("slideCounter").textContent = `${slideIdx + 1}/${entries.length}`;
-      } else switcher.style.display = "none";
-
-      document.getElementById("memoryModal").classList.remove("hidden");
-    }
-
-    function stepSlide(delta) {
-      if (!activeMemoryContext) return;
-      const { mIdx, dayNum, entries, slideIdx } = activeMemoryContext;
-      const nextIdx = (slideIdx + delta + entries.length) % entries.length;
-      openMemoryCard(mIdx, dayNum, entries, nextIdx);
-    }
-
-    document.getElementById("prevSlideBtn").addEventListener("click", () => stepSlide(-1));
-    document.getElementById("nextSlideBtn").addEventListener("click", () => stepSlide(1));
-
-    // =========================================================================
-    // 8. ФИНАЛ
-    // =========================================================================
-    function getAllMemoriesList() {
-      const list = [];
-      MEMORIES_DATA.forEach(m => {
-        Object.keys(m.days).sort((a, b) => Number(a) - Number(b)).forEach(d => {
-          normalizeDayEntries(m.days[d]).forEach((item, idx) => {
-            list.push({ mIdx: m.monthIndex, dayNum: Number(d), entries: normalizeDayEntries(m.days[d]), slideIdx: idx, item });
-          });
-        });
-      });
-      return list;
-    }
-
-    function openHeartFinale() {
-      const overlay = document.getElementById("finaleOverlay");
-      const stage = document.getElementById("heartCollageStage");
-      stage.innerHTML = ""; overlay.classList.remove("hidden");
-
-      const allPhotos = getAllMemoriesList();
-      const displayItems = [];
-      const targetCount = Math.max(24, allPhotos.length);
-      for (let i = 0; i < targetCount; i++) displayItems.push(allPhotos[i % allPhotos.length]);
-
-      displayItems.forEach((entry, i) => {
-        const t = (i / displayItems.length) * Math.PI * 2;
-        const hx = 16 * Math.pow(Math.sin(t), 3);
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-        const leftPct = 50 + hx * 2.45;
-        const topPct = 47 + hy * 2.45;
-        const rot = ((i % 5) - 2) * 4;
-
-        const card = document.createElement("div");
-        card.className = "collage-card";
-        card.style.left = `${leftPct}%`; card.style.top = `${topPct}%`; card.style.zIndex = String(i + 1); card.style.setProperty("--rot", `${rot}deg`);
-
-        if (entry.item.type === "video") card.innerHTML = `<video src="${entry.item.src}" muted loop autoplay playsinline></video>`;
-        else card.innerHTML = `<img src="${entry.item.src}" alt="" />`;
-
-        card.addEventListener("click", () => openMemoryCard(entry.mIdx, entry.dayNum, entry.entries, entry.slideIdx));
-        stage.appendChild(card);
-        setTimeout(() => card.classList.add("visible"), 85 * i);
-      });
-    }
-
-    // =========================================================================
-    // 9. УПРАВЛЕНИЕ
-    // =========================================================================
-    function closeMemoryModal() {
-      const vid = document.querySelector("#memoryMediaBox video");
-      if (vid) vid.pause();
-      activeMemoryContext = null;
-      document.getElementById("memoryModal").classList.add("hidden");
-      if (!document.getElementById("calendarModal").classList.contains("hidden")) openMonthCalendar(currentMonthIdx);
-    }
-
-    function closeCalendarModal() {
-      document.getElementById("calendarModal").classList.add("hidden");
-    }
-
-    document.getElementById("startBtn").addEventListener("click", () => {
-      const overlay = document.getElementById("startOverlay");
-      overlay.classList.add("fading");
-      setTimeout(() => {
-        overlay.classList.add("hidden"); overlay.classList.remove("fading");
-        gameStarted = true;
-        document.getElementById("bottomBar").style.display = "flex";
-        updateHud();
-      }, 350);
-    });
-
-    document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      if (isWalking) return;
-      if (visitedMonths.size === 0) startWalkTo(0, true);
-      else if (currentMonthIdx < 11) startWalkTo(currentMonthIdx + 1, true);
-      else openHeartFinale();
-    });
-
-    document.getElementById("openCalBtn").addEventListener("click", () => { if (!isWalking) openMonthCalendar(currentMonthIdx); });
-    document.getElementById("closeCalBtn").addEventListener("click", closeCalendarModal);
-    document.getElementById("closeMemoryBtn").addEventListener("click", closeMemoryModal);
-
-    document.getElementById("replayHeartBtn").addEventListener("click", openHeartFinale);
-    document.getElementById("backToMapBtn").addEventListener("click", () => document.getElementById("finaleOverlay").classList.add("hidden"));
-
-    // Логика для записки
-    document.getElementById("openLetterBtn").addEventListener("click", () => {
-      document.getElementById("letterModal").classList.remove("hidden");
-    });
-
-    document.getElementById("closeLetterBtn").addEventListener("click", () => {
-      document.getElementById("letterModal").classList.add("hidden");
-    });
-
-    // Чтобы записка закрывалась по Esc
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !document.getElementById("letterModal").classList.contains("hidden")) {
-        document.getElementById("letterModal").classList.add("hidden");
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      const memOpen = !document.getElementById("memoryModal").classList.contains("hidden");
-      const calOpen = !document.getElementById("calendarModal").classList.contains("hidden");
-      const finOpen = !document.getElementById("finaleOverlay").classList.contains("hidden");
-
-      if (e.key === "Escape") {
-        if (memOpen) closeMemoryModal();
-        else if (calOpen) closeCalendarModal();
-        else if (finOpen) document.getElementById("finaleOverlay").classList.add("hidden");
-      } else if (memOpen) {
-        if (e.key === "ArrowLeft") stepSlide(-1);
-        else if (e.key === "ArrowRight") stepSlide(1);
-      }
-    });
-
+  function startWalkTo(idx, openCal = true) {
+    if (isWalking) return;
+    currentMonthIdx = idx;
+    openModalAfterWalk = openCal;
+    targetPos = { x: checkpoints[idx].x - 24, y: checkpoints[idx].y };
+    facingLeft = targetPos.x < playerPos.x;
+    isWalking = true; currentSpeech = "";
     updateHud();
-    requestAnimationFrame(renderWorld);
+  }
+
+  canvas.addEventListener("click", (e) => {
+    if (!gameStarted || isWalking) return;
+    const rect = canvas.getBoundingClientRect();
+    const clickX = ((e.clientX - rect.left) / rect.width) * canvas.width + camX;
+    const clickY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    for (const cp of checkpoints) {
+      if (Math.abs(clickX - cp.x) < 24 && Math.abs(clickY - cp.y) < 32) { startWalkTo(cp.monthIdx, true); break; }
+    }
+  });
+
+  function updatePhysics() {
+    if (isWalking) {
+      const dx = targetPos.x - playerPos.x;
+      if (Math.abs(dx) <= 2.2) {
+        playerPos.x = targetPos.x; playerPos.y = getRoadY(playerPos.x);
+        isWalking = false; visitedMonths.add(currentMonthIdx);
+        currentSpeech = MEMORIES_DATA[currentMonthIdx]?.speech || "";
+        spawnArrivalHearts(checkpoints[currentMonthIdx].x, checkpoints[currentMonthIdx].y);
+        updateHud();
+        if (openModalAfterWalk) setTimeout(() => openMonthCalendar(currentMonthIdx), 420);
+      } else {
+        const speed = 2.35;
+        playerPos.x += Math.sign(dx) * speed; playerPos.y = getRoadY(playerPos.x);
+        walkPhase += 0.22;
+        stepCooldown--;
+        if (stepCooldown <= 0) {
+          stepCooldown = 11;
+          footPuffs.push({ x: playerPos.x - Math.sign(dx) * 6, y: playerPos.y - 1, life: 1 });
+        }
+      }
+    }
     requestAnimationFrame(updatePhysics);
-  </script>
+  }
+
+  function renderWorld(nowMs) {
+    const timeSec = nowMs / 1000;
+    const season = getSeason(currentMonthIdx);
+
+    ctx.fillStyle = season.bgColor; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const targetCamX = playerPos.x - canvas.width * 0.36;
+    camX += (targetCamX - camX) * 0.1;
+    camX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, camX));
+
+    ctx.fillStyle = season.roadEdge;
+    for (let x = Math.floor(camX / 4) * 4; x < camX + canvas.width + 8; x += 4) {
+      ctx.fillRect(Math.round(x - camX), Math.round(getRoadY(x) - 18), 5, 36);
+    }
+    ctx.fillStyle = season.roadColor;
+    for (let x = Math.floor(camX / 4) * 4; x < camX + canvas.width + 8; x += 4) {
+      ctx.fillRect(Math.round(x - camX), Math.round(getRoadY(x) - 14), 5, 28);
+    }
+
+    grassDecorations.forEach(obj => {
+      const sx = obj.x - camX; if (sx < -15 || sx > canvas.width + 15) return;
+      drawGrassDecor(sx, obj.y, obj.color, season);
+    });
+
+    bgObjects.forEach(obj => {
+      const sx = obj.x - camX; if (sx < -80 || sx > canvas.width + 80) return;
+      if (obj.type === 'pine') drawPineTree(sx, obj.y, obj.scale, season);
+      else if (obj.type === 'roundTree') drawRoundTree(sx, obj.y, obj.scale, season);
+      else if (obj.type === 'lamp') drawLamp(sx, obj.y, timeSec);
+      else if (obj.type === 'house') drawHouse(sx, obj.y);
+      else if (obj.type === 'yearSign') drawYearSign(sx, obj.y);
+    });
+
+    checkpoints.forEach((cp, idx) => {
+      const sx = cp.x - camX; if (sx < -40 || sx > canvas.width + 40) return;
+      drawHeartStation(sx, cp.y, idx, visitedMonths.has(idx), idx === currentMonthIdx, timeSec);
+    });
+
+    const arishaSX = playerPos.x - camX - 9;
+    const nikitaSX = playerPos.x - camX + 9;
+    const bobA = isWalking ? Math.abs(Math.sin(walkPhase)) * 1.1 : 0;
+    const bobN = isWalking ? Math.abs(Math.sin(walkPhase + 1.4)) * 1.1 : 0;
+
+    const frameA = isWalking && Math.sin(walkPhase) > 0 ? ARISHA_STEP : ARISHA_IDLE;
+    let frameN = NIKITA_IDLE;
+    if (isWalking) {
+      const s = Math.sin(walkPhase + 1.4);
+      frameN = s > 0.25 ? NIKITA_STEP_A : s < -0.25 ? NIKITA_STEP_B : NIKITA_IDLE;
+    }
+
+    drawSprite(frameA, arishaSX, playerPos.y - bobA, facingLeft);
+    drawSprite(frameN, nikitaSX, playerPos.y - bobN, facingLeft);
+
+    updateAndDrawEffects(camX);
+
+    if (gameStarted && !isWalking && currentSpeech) {
+      drawSpeechBubble(playerPos.x - camX, playerPos.y, currentSpeech);
+    }
+
+    updateAndDrawParticles(season);
+    requestAnimationFrame(renderWorld);
+  }
+
+  // =========================================================================
+  // 7. КАЛЕНДАРЬ И ВОСПОМИНАНИЯ
+  // =========================================================================
+  const PIXEL_HEART_SVG = `<svg class="day-center-heart" viewBox="0 0 11 10" xmlns="http://www.w3.org/2000/svg"><path d="M1 1h3v1h3V1h3v3H9v2H8v1H7v1H6v1H5V8H4V7H3V6H2V4H1V1z" fill="#ffffff"/></svg>`;
+  function normalizeDayEntries(entry) { return !entry ? [] : (Array.isArray(entry) ? entry : [entry]); }
+
+  function openMonthCalendar(mIdx) {
+    const data = MEMORIES_DATA[mIdx];
+    const season = getSeason(mIdx);
+
+    document.getElementById("calMonthTitle").textContent = `${MONTHS_RU[mIdx]} ${CONFIG.year}`;
+    document.getElementById("calMonthSubtitle").textContent = data.subtitle || "Нажми на день с фотографией";
+    document.getElementById("calSeasonTag").textContent = season.label;
+
+    const weekdaysRow = document.getElementById("weekdaysRow");
+    weekdaysRow.innerHTML = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"].map(d => `<div>${d}</div>`).join("");
+
+    const daysGrid = document.getElementById("daysGrid");
+    daysGrid.innerHTML = "";
+
+    const firstDay = new Date(CONFIG.year, mIdx, 1).getDay();
+    const offset = firstDay === 0 ? 6 : firstDay - 1;
+    const daysInMonth = new Date(CONFIG.year, mIdx + 1, 0).getDate();
+
+    for (let i = 0; i < offset; i++) daysGrid.innerHTML += `<div class="day-cell empty"></div>`;
+
+    let totalEntries = 0, viewedEntries = 0;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const entries = normalizeDayEntries(data.days[d]);
+      const cell = document.createElement("div");
+
+      if (entries.length > 0) {
+        totalEntries += entries.length;
+        entries.forEach((_, idx) => { if (viewedMemories.has(`${mIdx}-${d}-${idx}`)) viewedEntries++; });
+        cell.className = "day-cell has-memory";
+        cell.innerHTML = `<span class="day-num-pill">${d}</span>${PIXEL_HEART_SVG}${entries.length > 1 ? `<span class="day-multi-badge">×${entries.length}</span>` : ""}`;
+        cell.addEventListener("click", () => openMemoryCard(mIdx, d, entries, 0));
+      } else {
+        cell.className = "day-cell";
+        cell.innerHTML = `<span>${d}</span>`;
+      }
+      daysGrid.appendChild(cell);
+    }
+
+    document.getElementById("viewedCount").textContent = viewedEntries;
+    document.getElementById("totalMonthCount").textContent = totalEntries;
+    document.getElementById("calendarModal").classList.remove("hidden");
+  }
+
+  let activeMemoryContext = null;
+
+  function openMemoryCard(mIdx, dayNum, entries, slideIdx) {
+    activeMemoryContext = { mIdx, dayNum, entries, slideIdx };
+    const item = entries[slideIdx];
+    viewedMemories.add(`${mIdx}-${dayNum}-${slideIdx}`);
+
+    const mediaBox = document.getElementById("memoryMediaBox");
+    if (item.type === "video") mediaBox.innerHTML = `<video src="${item.src}" controls autoplay loop playsinline></video>`;
+    else mediaBox.innerHTML = `<img src="${item.src}" alt="Воспоминание" />`;
+
+    document.getElementById("polaroidCaption").textContent = item.caption || `${String(dayNum).padStart(2, "0")}.${String(mIdx + 1).padStart(2, "0")}.${CONFIG.year}`;
+    document.getElementById("memoryNote").textContent = item.note || "";
+
+    const dateObj = new Date(CONFIG.year, mIdx, dayNum);
+    const weekday = WEEKDAYS_FULL[dateObj.getDay()];
+    document.getElementById("memoryDate").textContent = `${dayNum} ${MONTHS_GENITIVE[mIdx]} ${CONFIG.year}, ${weekday}`;
+
+    const switcher = document.getElementById("slideSwitcher");
+    if (entries.length > 1) {
+      switcher.style.display = "flex";
+      document.getElementById("slideCounter").textContent = `${slideIdx + 1}/${entries.length}`;
+    } else switcher.style.display = "none";
+
+    document.getElementById("memoryModal").classList.remove("hidden");
+  }
+
+  function stepSlide(delta) {
+    if (!activeMemoryContext) return;
+    const { mIdx, dayNum, entries, slideIdx } = activeMemoryContext;
+    const nextIdx = (slideIdx + delta + entries.length) % entries.length;
+    openMemoryCard(mIdx, dayNum, entries, nextIdx);
+  }
+
+  document.getElementById("prevSlideBtn").addEventListener("click", () => stepSlide(-1));
+  document.getElementById("nextSlideBtn").addEventListener("click", () => stepSlide(1));
+
+  // =========================================================================
+  // 8. ФИНАЛ
+  // =========================================================================
+  function getAllMemoriesList() {
+    const list = [];
+    MEMORIES_DATA.forEach(m => {
+      Object.keys(m.days).sort((a, b) => Number(a) - Number(b)).forEach(d => {
+        normalizeDayEntries(m.days[d]).forEach((item, idx) => {
+          list.push({ mIdx: m.monthIndex, dayNum: Number(d), entries: normalizeDayEntries(m.days[d]), slideIdx: idx, item });
+        });
+      });
+    });
+    return list;
+  }
+
+  function openHeartFinale() {
+    const overlay = document.getElementById("finaleOverlay");
+    const stage = document.getElementById("heartCollageStage");
+    stage.innerHTML = ""; overlay.classList.remove("hidden");
+
+    const allPhotos = getAllMemoriesList();
+    const displayItems = [];
+    const targetCount = Math.max(24, allPhotos.length);
+    for (let i = 0; i < targetCount; i++) displayItems.push(allPhotos[i % allPhotos.length]);
+
+    displayItems.forEach((entry, i) => {
+      const t = (i / displayItems.length) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      const leftPct = 50 + hx * 2.45;
+      const topPct = 47 + hy * 2.45;
+      const rot = ((i % 5) - 2) * 4;
+
+      const card = document.createElement("div");
+      card.className = "collage-card";
+      card.style.left = `${leftPct}%`; card.style.top = `${topPct}%`; card.style.zIndex = String(i + 1); card.style.setProperty("--rot", `${rot}deg`);
+
+      if (entry.item.type === "video") card.innerHTML = `<video src="${entry.item.src}" muted loop autoplay playsinline></video>`;
+      else card.innerHTML = `<img src="${entry.item.src}" alt="" />`;
+
+      card.addEventListener("click", () => openMemoryCard(entry.mIdx, entry.dayNum, entry.entries, entry.slideIdx));
+      stage.appendChild(card);
+      setTimeout(() => card.classList.add("visible"), 85 * i);
+    });
+  }
+
+  // =========================================================================
+  // 9. УПРАВЛЕНИЕ
+  // =========================================================================
+  function closeMemoryModal() {
+    const vid = document.querySelector("#memoryMediaBox video");
+    if (vid) vid.pause();
+    activeMemoryContext = null;
+    document.getElementById("memoryModal").classList.add("hidden");
+    if (!document.getElementById("calendarModal").classList.contains("hidden")) openMonthCalendar(currentMonthIdx);
+  }
+
+  function closeCalendarModal() {
+    document.getElementById("calendarModal").classList.add("hidden");
+  }
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    const overlay = document.getElementById("startOverlay");
+    overlay.classList.add("fading");
+    setTimeout(() => {
+      overlay.classList.add("hidden"); overlay.classList.remove("fading");
+      gameStarted = true;
+      document.getElementById("bottomBar").style.display = "flex";
+      updateHud();
+    }, 350);
+  });
+
+  document.getElementById("nextMonthBtn").addEventListener("click", () => {
+    if (isWalking) return;
+    if (visitedMonths.size === 0) startWalkTo(0, true);
+    else if (currentMonthIdx < 11) startWalkTo(currentMonthIdx + 1, true);
+    else openHeartFinale();
+  });
+
+  document.getElementById("openCalBtn").addEventListener("click", () => { if (!isWalking) openMonthCalendar(currentMonthIdx); });
+  document.getElementById("closeCalBtn").addEventListener("click", closeCalendarModal);
+  document.getElementById("closeMemoryBtn").addEventListener("click", closeMemoryModal);
+
+  document.getElementById("replayHeartBtn").addEventListener("click", openHeartFinale);
+  document.getElementById("backToMapBtn").addEventListener("click", () => document.getElementById("finaleOverlay").classList.add("hidden"));
+
+  document.getElementById("openLetterBtn").addEventListener("click", () => document.getElementById("letterModal").classList.remove("hidden"));
+  document.getElementById("closeLetterBtn").addEventListener("click", () => document.getElementById("letterModal").classList.add("hidden"));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!document.getElementById("letterModal").classList.contains("hidden")) document.getElementById("letterModal").classList.add("hidden");
+      else if (!document.getElementById("memoryModal").classList.contains("hidden")) closeMemoryModal();
+      else if (!document.getElementById("calendarModal").classList.contains("hidden")) closeCalendarModal();
+      else if (!document.getElementById("finaleOverlay").classList.contains("hidden")) document.getElementById("finaleOverlay").classList.add("hidden");
+    } else if (!document.getElementById("memoryModal").classList.contains("hidden")) {
+      if (e.key === "ArrowLeft") stepSlide(-1);
+      else if (e.key === "ArrowRight") stepSlide(1);
+    }
+  });
+
+  updateHud();
+  requestAnimationFrame(renderWorld);
+  requestAnimationFrame(updatePhysics);
+</script>
 </body>
 </html>
