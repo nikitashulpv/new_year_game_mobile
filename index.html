@@ -504,6 +504,8 @@
 </head>
 <body>
 <div class="game-wrapper">
+  <!-- Музыка -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
   <div class="top-hud">
     <div class="hud-box">
       <div class="hud-counter-row">МЕСЯЦЫ <span id="hudCount">0</span>/12</div>
@@ -603,7 +605,7 @@
 
   <div id="finaleOverlay" class="finale-overlay hidden">
     <div class="finale-header" style="z-index: 2;">
-      <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ ❤️</div>
+      <div class="finale-title">СПАСИБО ЗА НАШ 2026, АРИШУНЬ❤️</div>
       <div class="finale-sub">Каждый день с тобой это любимое воспоминание. Я люблю тебя!</div>
     </div>
 
@@ -1583,6 +1585,14 @@
   document.getElementById("startBtn").addEventListener("click", () => {
     const overlay = document.getElementById("startOverlay");
     overlay.classList.add("fading");
+
+    // ЗАПУСК МУЗЫКИ
+    const music = document.getElementById("bgMusic");
+    if (music) {
+      music.volume = 0.1; // Громкость (от 0.0 до 1.0). Поставьте 0.3, если хотите потише.
+      music.play().catch(e => console.log("Автовоспроизведение заблокировано", e));
+    }
+
     setTimeout(() => {
       overlay.classList.add("hidden"); overlay.classList.remove("fading");
       gameStarted = true;
