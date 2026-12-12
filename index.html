@@ -545,6 +545,7 @@
     </div>
     <div class="subtitle">Наш 2026 год</div>
     <button id="startBtn" class="btn-pixel">▶ НАЧАТЬ</button>
+    <button id="fullscreenBtn" class="btn-pixel btn-secondary" style="margin-top: 15px;">⛶ НА ВЕСЬ ЭКРАН</button>
   </div>
 
   <div id="calendarModal" class="modal hidden">
@@ -1611,6 +1612,17 @@
   updateHud();
   requestAnimationFrame(renderWorld);
   requestAnimationFrame(updatePhysics);
+
+  document.getElementById("fullscreenBtn").addEventListener("click", () => {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  });
 </script>
 </body>
 </html>
