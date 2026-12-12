@@ -1628,8 +1628,8 @@
   });
 
   // Функция для полноэкранного просмотра фото/видео
-  // Функция для полноэкранного просмотра фото/видео
   function openFullscreen(container) {
+    // Ищем картинку или видео внутри блока
     const media = container.querySelector('img, video');
     if (!media) return;
 
@@ -1643,9 +1643,7 @@
 
     // Функция, которая сработает, когда пользователь закроет фото
     function onFullscreenChange() {
-      // Если мы вышли из полноэкранного режима фото
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        // Если игра до этого была на весь экран — возвращаем её обратно
         if (wasGameFullscreen) {
           const elem = document.documentElement;
           if (elem.requestFullscreen) {
@@ -1654,19 +1652,17 @@
             elem.webkitRequestFullscreen();
           }
         }
-        // Убираем слушатель события, чтобы он не срабатывал лишний раз
         document.removeEventListener('fullscreenchange', onFullscreenChange);
         document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
       }
     }
 
-    // Добавляем слушатели
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
-    // Открываем фото на весь экран
+    // ВАЖНО: вызываем fullscreen на самом медиа-элементе, а не на контейнере
     if (media.requestFullscreen) {
-      media.requestFullscreen();
+      media.requestFullscreen().catch(e => console.log("Ошибка Fullscreen:", e));
     } else if (media.webkitRequestFullscreen) {
       media.webkitRequestFullscreen();
     } else if (media.msRequestFullscreen) {
