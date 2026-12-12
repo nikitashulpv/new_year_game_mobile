@@ -370,22 +370,6 @@
       cursor: zoom-in;
     }
 
-    /* Стили для полноэкранного просмотра фото/видео */
-    .memory-media-box img:fullscreen,
-    .memory-media-box video:fullscreen {
-      object-fit: contain;
-      background: #000;
-      width: 100vw;
-      height: 100vh;
-    }
-    .memory-media-box img:-webkit-full-screen,
-    .memory-media-box video:-webkit-full-screen {
-      object-fit: contain;
-      background: #000;
-      width: 100vw;
-      height: 100vh;
-    }
-
     .memory-note {
       font-family: 'Caveat', cursive;
       font-size: 22px;
@@ -596,7 +580,6 @@
   <div id="memoryModal" class="modal hidden">
     <div class="memory-postcard">
       <div class="polaroid-frame">
-        <!-- Убрали onclick с контейнера -->
         <div class="memory-media-box" id="memoryMediaBox"></div>
         <div class="polaroid-caption" id="polaroidCaption">10.01.2026</div>
       </div>
@@ -657,6 +640,12 @@
         <button id="closeLetterBtn" class="btn-pixel">ЗАКРЫТЬ</button>
       </div>
     </div>
+  </div>
+
+  <!-- НОВЫЙ БЛОК: СВОЙ ПОЛНОЭКРАННЫЙ ПРОСМОТР -->
+  <div id="customImageViewer" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; cursor: zoom-out;" onclick="closeImageViewer(event)">
+    <img id="customImage" style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;" />
+    <video id="customVideo" controls style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;"></video>
   </div>
 </div>
 
@@ -1497,11 +1486,11 @@
     viewedMemories.add(`${mIdx}-${dayNum}-${slideIdx}`);
 
     const mediaBox = document.getElementById("memoryMediaBox");
-    // ВАЖНО: Обработчик onclick добавлен прямо в теги img и video
+    // Вызываем кастомный просмотр
     if (item.type === "video") {
-      mediaBox.innerHTML = `<video src="${item.src}" controls autoplay loop playsinline onclick="openFullscreen(this)"></video>`;
+      mediaBox.innerHTML = `<video src="${item.src}" controls autoplay loop playsinline onclick="openCustomImageViewer('${item.src}', 'video')"></video>`;
     } else {
-      mediaBox.innerHTML = `<img src="${item.src}" alt="Воспоминание" onclick="openFullscreen(this)" />`;
+      mediaBox.innerHTML = `<img src="${item.src}" alt="Воспоминание" onclick="openCustomImageViewer('${item.src}', 'image')" />`;
     }
 
     document.getElementById("polaroidCaption").textContent = item.caption || `${String(dayNum).padStart(2, "0")}.${String(mIdx + 1).padStart(2, "0")}.${CONFIG.year}`;
@@ -1631,47 +1620,46 @@
     }
   });
 
-  // Функция для полноэкранного просмотра фото/видео
-  // ВАЖНО: Теперь она принимает сам тег img или video
-  function openFullscreen(element) {
-    if (!element) return;
+  // =========================================================================
+  // 10. КАСТОМНЫЙ ПРОСМОТР ФОТО
+  // =========================================================================
+  function openCustomImageViewer(src, type) {
+    const viewer = document.getElementById("customImageViewer");
+    const img = document.getElementById("customImage");
+    const video = document.getElementById("customVideo");
 
-    // Запоминаем, была ли игра в полноэкранном режиме
-    const wasGameFullscreen = !!(
-            document.fullscreenElement ||
-            document.webkitFullscreenElement ||
-            document.mozFullScreenElement ||
-            document.msFullscreenElement
-    );
-
-    // Функция, которая сработает, когда пользователь закроет фото
-    function onFullscreenChange() {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (wasGameFullscreen) {
-          const elem = document.documentElement;
-          if (elem.requestFullscreen) {
-            elem.requestFullscreen().catch(() => {});
-          } else if (elem.webkitRequestFullscreen) {
-            elem.webkitRequestFullscreen();
-          }
-        }
-        document.removeEventListener('fullscreenchange', onFullscreenChange);
-        document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
-      }
+    if (type === 'image') {
+      img.src = src;
+      img.style.display = "block";
+      video.style.display = "none";
+      video.pause();
+    } else {
+      video.src = src;
+      video.style.display = "block";
+      img.style.display = "none";
+      video.play();
     }
 
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-
-    // Открываем фото на весь экран напрямую
-    if (element.requestFullscreen) {
-      element.requestFullscreen().catch(e => console.log("Fullscreen error:", e));
-    } else if (element.webkitRequestFullscreen) {
-      element.webkitRequestFullscreen();
-    } else if (element.msRequestFullscreen) {
-      element.msRequestFullscreen();
-    }
+    viewer.style.display = "flex";
   }
+
+  function closeImageViewer(event) {
+    if (event && event.target.tagName === 'VIDEO') return;
+
+    const viewer = document.getElementById("customImageViewer");
+    const video = document.getElementById("customVideo");
+
+    viewer.style.display = "none";
+    video.pause();
+    document.getElementById("customImage").src = "";
+    document.getElementById("customVideo").src = "";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("customImageViewer").style.display === "flex") {
+      closeImageViewer();
+    }
+  });
 
   // Функция для полноэкранного просмотра всей игры
   document.getElementById("fullscreenBtn").addEventListener("click", () => {
